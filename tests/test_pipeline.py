@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path
 
 import pandas as pd
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,6 +85,8 @@ def test_zero_split_group_overlap_and_frozen_test_hash():
 
 
 def test_remediation_class_coverage_and_non_radiometric_wording():
+    if not (ROOT / "dataset_clean" / "data.yaml").exists():
+        pytest.skip("dataset_clean/data.yaml is intentionally excluded from Git")
     data_cfg = yaml.safe_load((ROOT / "dataset_clean" / "data.yaml").read_text())
     rem_path = ROOT / "configs" / "remediation.yaml"
     rem_cfg = yaml.safe_load(rem_path.read_text())
@@ -122,6 +125,8 @@ def test_remediation_class_coverage_and_non_radiometric_wording():
 
 def test_inspect_panel_json_schema_and_rgb_crosscheck():
     val_imgs = sorted((ROOT / "dataset_clean" / "val" / "images").glob("*"))
+    if not val_imgs:
+        pytest.skip("dataset_clean val images are intentionally excluded from Git")
     assert len(val_imgs) > 0
     mock_dets = [
         {"class_name": "SingleHotSpot", "confidence": 0.85, "bbox_xyxy": [100.0, 120.0, 150.0, 170.0]},
