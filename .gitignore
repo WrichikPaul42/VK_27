@@ -2,6 +2,7 @@ data/*
 !data/.gitkeep
 reports/*
 !reports/.gitkeep
+!reports/**
 __pycache__/
 *.py[cod]
 .venv/
@@ -10,4 +11,9 @@ venv/
 *.pt
 *.onnx
 *.zip
+dataset_clean/
+dataset_raw/
+runs/
+.venv/
+__pycache__/
 dataset_clean/
