@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending.",
+    "n_total_defects": 2,
+    "n_confirmed": 1,
+    "n_unconfirmed": 1,
+    "mode": "georef_unit_self_test"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882009,
+          21.1457996
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0001",
+        "status": "confirmed",
+        "class_name": "SingleHotSpot",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+        "supporting_frames": 2,
+        "total_detections": 2,
+        "first_seen_s": 0.0,
+        "last_seen_s": 1.5,
+        "time_span_s": 1.5,
+        "mean_confidence": 0.85,
+        "max_confidence": 0.88,
+        "lat": 21.1457996,
+        "lon": 79.0882009,
+        "east_m": 0.0983,
+        "north_m": -0.0491,
+        "estimated_position_uncertainty_m": 1.538,
+        "panel_id": null,
+        "panel_distance_m": null,
+        "layout_status": "no layout file, panel ID unavailable",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.088152,
+          21.1458313
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0002",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleDiode",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 0.0,
+        "last_seen_s": 0.0,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.71,
+        "max_confidence": 0.71,
+        "lat": 21.1458313,
+        "lon": 79.088152,
+        "east_m": -4.9846,
+        "north_m": 3.4655,
+        "estimated_position_uncertainty_m": 1.572,
+        "panel_id": null,
+        "panel_distance_m": null,
+        "layout_status": "no layout file, panel ID unavailable",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    }
+  ]
+}

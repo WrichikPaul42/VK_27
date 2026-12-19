@@ -1,0 +1,143 @@
+{
+  "timestamp_utc": "2026-12-19T22:18:35.560993+00:00",
+  "caveat": "Track B RGB classifier is trained on close-up ground photos (pythonafroz/solar-panel-images) and is unvalidated at 18 m AGL drone GSD. Never auto-downgrades thermal alerts.",
+  "model_name": "mobilenetv3_small_100",
+  "checkpoint": "/kaggle/working/solar_inspect/runs/track_b_rgb_mobilenetv3/best_rgb.pt",
+  "elapsed_sec": 199.3,
+  "best_epoch": 20,
+  "best_val_macro_f1": 0.7449,
+  "test_accuracy": 0.6381,
+  "test_macro_f1": 0.6547,
+  "split_audit": {
+    "dataset_dir": "/kaggle/input/datasets/pythonafroz/solar-panel-images/Faulty_solar_panel",
+    "raw_images": 869,
+    "unreadable_removed": 0,
+    "exact_md5_dups_removed": 91,
+    "kept_images": 778,
+    "near_dup_groups": 703,
+    "near_dup_edges_hamming_le_4": 95,
+    "zero_group_overlap_verified": true,
+    "split_counts": {
+      "train": 564,
+      "val": 109,
+      "test": 105
+    },
+    "class_names": [
+      "Bird-drop",
+      "Clean",
+      "Dusty",
+      "Electrical-damage",
+      "Physical-Damage",
+      "Snow-Covered"
+    ],
+    "per_class_counts": {
+      "Bird-drop": 143,
+      "Clean": 186,
+      "Dusty": 182,
+      "Electrical-damage": 91,
+      "Physical-Damage": 63,
+      "Snow-Covered": 113
+    }
+  },
+  "test_classification_report": {
+    "Bird-drop": {
+      "precision": 0.47058823529411764,
+      "recall": 0.38095238095238093,
+      "f1-score": 0.42105263157894735,
+      "support": 21.0
+    },
+    "Clean": {
+      "precision": 0.6538461538461539,
+      "recall": 0.68,
+      "f1-score": 0.6666666666666666,
+      "support": 25.0
+    },
+    "Dusty": {
+      "precision": 0.5806451612903226,
+      "recall": 0.6923076923076923,
+      "f1-score": 0.631578947368421,
+      "support": 26.0
+    },
+    "Electrical-damage": {
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1-score": 0.7272727272727273,
+      "support": 10.0
+    },
+    "Physical-Damage": {
+      "precision": 0.7142857142857143,
+      "recall": 0.625,
+      "f1-score": 0.6666666666666666,
+      "support": 8.0
+    },
+    "Snow-Covered": {
+      "precision": 0.9166666666666666,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.8148148148148148,
+      "support": 15.0
+    },
+    "accuracy": 0.638095238095238,
+    "macro avg": {
+      "precision": 0.6671164330082736,
+      "recall": 0.6519322344322345,
+      "f1-score": 0.6546754090613739,
+      "support": 105.0
+    },
+    "weighted avg": {
+      "precision": 0.6424403177317246,
+      "recall": 0.638095238095238,
+      "f1-score": 0.6357914989493936,
+      "support": 105.0
+    }
+  },
+  "test_confusion_matrix": [
+    [
+      8,
+      3,
+      8,
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      17,
+      3,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      6,
+      18,
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      5,
+      0
+    ],
+    [
+      3,
+      0,
+      1,
+      0,
+      0,
+      11
+    ]
+  ]
+}

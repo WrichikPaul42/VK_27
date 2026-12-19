@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-12-19T22:48:26.997059+00:00",
+  "latency_caveat": "Measured on Kaggle CPU as a relative proxy (estimated for Jetson); profile TensorRT FP16 on target hardware.",
+  "weights_pt": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.pt",
+  "weights_onnx": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.onnx",
+  "onnx_size_mb": 36.18,
+  "parity_check": {
+    "n_val_images": 20,
+    "pt_detections": 43,
+    "onnx_detections": 43,
+    "matched_ge_090_iou": 43,
+    "mean_matched_iou": 1.0,
+    "max_abs_conf_diff": 1e-06,
+    "parity_pass": true
+  },
+  "cpu_latency_proxy_ms_per_frame": {
+    "onnx_640_cpu_ms": 130.8,
+    "pytorch_640_cpu_ms": 150.9,
+    "pytorch_960_cpu_ms": 310.3,
+    "onnx_sahi_6slice_c13_cpu_ms": 770.5,
+    "sahi_vs_640_multiplier": 5.89,
+    "960_vs_640_multiplier": 2.06
+  }
+}

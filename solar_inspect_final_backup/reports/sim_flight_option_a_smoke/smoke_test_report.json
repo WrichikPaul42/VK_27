@@ -1,0 +1,12 @@
+{
+  "label": "Simulated pipeline integration test, not field validation",
+  "test_type": "Option_A_Unscored_Smoke_Test_Excluded_From_Pass_Gates",
+  "weights": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.pt",
+  "test_split_touched": false,
+  "frames_processed": 72,
+  "raw_detector_hits": 229,
+  "clustered_defects_total": 43,
+  "confirmed_defects": 29,
+  "unconfirmed_defects": 14,
+  "out_dir": "/kaggle/working/solar_inspect/reports/sim_flight_option_a_smoke"
+}

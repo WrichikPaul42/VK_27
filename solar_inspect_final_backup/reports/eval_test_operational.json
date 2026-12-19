@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-19T22:32:59.657946+00:00",
+  "weights": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.pt",
+  "imgsz": 640,
+  "n_test_images": 342,
+  "n_fault_containing_test_images": 342,
+  "n_empty_test_images": 0,
+  "frozen_val_conf_action": 0.33,
+  "frozen_val_conf_uncertain": 0.05,
+  "class_agnostic_box_IoU50": {
+    "precision": 0.7776,
+    "recall": 0.7427,
+    "f1": 0.7597
+  },
+  "fault_containing_frame_recall": {
+    "recalled": 310,
+    "total": 342,
+    "recall": 0.9064,
+    "note": "Image-level precision/F1 omitted on test (degenerate with ~1 empty frame); negative-frame FA rate is reported on val no-GT crops."
+  }
+}

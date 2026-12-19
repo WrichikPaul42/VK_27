@@ -1,0 +1,68 @@
+{
+  "label": "Simulated pipeline integration test, not field validation",
+  "test_type": "Option_B_Primary_Scored_Integration_Test",
+  "timestamp_utc": "2026-12-19T22:43:03.038701+00:00",
+  "test_split_touched": false,
+  "flight_params": {
+    "agl_m": 18.0,
+    "speed_mps": 3.5,
+    "telemetry_hz": 10.0,
+    "n_frames": 356,
+    "n_panels": 100,
+    "n_known_faults": 12,
+    "injected_gnss_bias_m": 1.4,
+    "injected_gnss_bias_enu_m": [
+      1.12,
+      0.84
+    ],
+    "gcp_observations_used": 68,
+    "gcp_estimated_bias_m": 1.3738,
+    "gcp_estimated_bias_enu_m": [
+      1.1108,
+      0.8084
+    ],
+    "total_injected_frame_detections": 676,
+    "injected_transient_1frame_false_alarms": 20
+  },
+  "unanchored_results": {
+    "n_known_faults": 12,
+    "n_confirmed_total": 12,
+    "n_unconfirmed_total": 20,
+    "known_faults_found": 12,
+    "recall": 1.0,
+    "duplicate_confirmed_clusters": 0,
+    "confirmed_false_alarms": 0,
+    "false_alarms_per_100_panels": 0.0,
+    "median_position_error_m": 1.3928,
+    "p90_position_error_m": 1.414,
+    "max_position_error_m": 1.4181
+  },
+  "anchored_results": {
+    "n_known_faults": 12,
+    "n_confirmed_total": 12,
+    "n_unconfirmed_total": 20,
+    "known_faults_found": 12,
+    "recall": 1.0,
+    "duplicate_confirmed_clusters": 0,
+    "confirmed_false_alarms": 0,
+    "false_alarms_per_100_panels": 0.0,
+    "median_position_error_m": 0.0375,
+    "p90_position_error_m": 0.0668,
+    "max_position_error_m": 0.0738
+  },
+  "pre_registered_gates": {
+    "Gate_B1_unanchored_median_within_0.90_to_1.90m": true,
+    "Gate_B2_anchored_median_lt_0.50m": true,
+    "Gate_B3_zero_duplicate_clusters_anchored": true,
+    "Gate_B4_confirmed_recall_ge_11_of_12": true,
+    "Gate_B5_false_alarms_lt_5_per_100_panels": true
+  },
+  "overall_option_b_pass": true,
+  "artifacts": {
+    "map_png": "/kaggle/working/solar_inspect/reports/sim_flight_option_b/sim_flight_map.png",
+    "layout_json": "/kaggle/working/solar_inspect/reports/sim_flight_option_b/synthetic_layout.json",
+    "unanchored_defects_csv": "/kaggle/working/solar_inspect/reports/sim_flight_option_b/unanchored/defects.csv",
+    "anchored_defects_csv": "/kaggle/working/solar_inspect/reports/sim_flight_option_b/anchored/defects.csv",
+    "anchored_defects_geojson": "/kaggle/working/solar_inspect/reports/sim_flight_option_b/anchored/defects.geojson"
+  }
+}

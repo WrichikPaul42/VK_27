@@ -1,0 +1,112 @@
+{
+  "elapsed_sec": 46.4,
+  "task_1a_clone_audit": {
+    "total_original_images": 7339,
+    "kept_images": 2401,
+    "removed_images": 4938,
+    "removed_matched_by_rf_base": 4839,
+    "removed_matched_visually_d4_dhash": 50,
+    "removed_unmatched": 49,
+    "saved_pair_grids": [
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_01_rf_base_clone.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_02_rf_base_clone.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_03_rf_base_clone.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_04_rf_base_clone.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_05_rf_base_clone.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_06_rf_base_clone.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_07_rf_base_clone.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_08_visual_merge.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_09_visual_merge.png",
+      "/kaggle/working/solar_inspect/reports/audit_clone_pairs/clone_pair_10_visual_merge.png"
+    ],
+    "cross_split_clean_audit": {
+      "val_vs_train": {
+        "rf_base_overlap_count": 0,
+        "rf_base_leaks": [],
+        "strict_near_copy_count": 1,
+        "borderline_similar_count": 1,
+        "strict_leaks": [
+          {
+            "val_clean": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_06529.jpg",
+            "train_clean": "/kaggle/working/solar_inspect/dataset_clean/train/images/train_01376.jpg",
+            "val_orig": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/train/images/normal-5-_png_jpg.rf.74c2d1f8b4fe72acf3b9907ea2e62302.jpg",
+            "train_orig": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/train/images/Captura-de-Tela-26-_png_jpg.rf.e6afd40e7941ad8c243ab40382b64381.jpg",
+            "d4_hamming": 0,
+            "raw_l1": 18.03,
+            "z_l1": 0.234
+          }
+        ],
+        "borderline_hits": [
+          {
+            "val_clean": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_06529.jpg",
+            "train_clean": "/kaggle/working/solar_inspect/dataset_clean/train/images/val_07007.jpg",
+            "val_orig": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/train/images/normal-5-_png_jpg.rf.74c2d1f8b4fe72acf3b9907ea2e62302.jpg",
+            "train_orig": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/valid/images/Captura-de-Tela-22-_png_jpg.rf.9bd1f99c98c5f4d1f8106976e75affbe.jpg",
+            "d4_hamming": 1,
+            "raw_l1": 21.88,
+            "z_l1": 0.285
+          }
+        ]
+      },
+      "test_vs_train": {
+        "rf_base_overlap_count": 0,
+        "rf_base_leaks": [],
+        "strict_near_copy_count": 0,
+        "borderline_similar_count": 0,
+        "strict_leaks": [],
+        "borderline_hits": []
+      },
+      "test_vs_val": {
+        "rf_base_overlap_count": 0,
+        "rf_base_leaks": [],
+        "strict_near_copy_count": 0,
+        "borderline_similar_count": 0,
+        "strict_leaks": [],
+        "borderline_hits": []
+      }
+    },
+    "test_remediation_applied": false,
+    "removed_test_files": [],
+    "old_frozen_test_sha256": "21fe19fd79f37951e1ab08eac78552f545deff6323bf41e3977badadbf8885ad",
+    "new_frozen_test_sha256": "21fe19fd79f37951e1ab08eac78552f545deff6323bf41e3977badadbf8885ad"
+  },
+  "task_1b_palette_audit": {
+    "splits_inspected": [
+      "train",
+      "val"
+    ],
+    "test_excluded": true,
+    "total_inspected": 2059,
+    "palette_breakdown": {
+      "grayscale": {
+        "train_plus_val_count": 2059,
+        "train_plus_val_pct": 100.0,
+        "val_count": 342,
+        "val_pct": 100.0
+      },
+      "ironbow_or_warm": {
+        "train_plus_val_count": 0,
+        "train_plus_val_pct": 0.0,
+        "val_count": 0,
+        "val_pct": 0.0
+      },
+      "rainbow_or_jet": {
+        "train_plus_val_count": 0,
+        "train_plus_val_pct": 0.0,
+        "val_count": 0,
+        "val_pct": 0.0
+      },
+      "other_pseudocolor": {
+        "train_plus_val_count": 0,
+        "train_plus_val_pct": 0.0,
+        "val_count": 0,
+        "val_pct": 0.0
+      }
+    },
+    "rgb_spread_median": 0.0,
+    "rgb_spread_p90": 0.0,
+    "brightness_v_mean": 0.449,
+    "brightness_v_std_mean": 0.2134,
+    "val_montage_png": "/kaggle/working/solar_inspect/reports/audit_palette_samples_val.png"
+  }
+}

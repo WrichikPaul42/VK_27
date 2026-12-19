@@ -1,0 +1,24 @@
+{
+  "conf_action": 0.33,
+  "conf_uncertain": 0.05,
+  "val_at_conf_action": {
+    "conf": 0.33,
+    "macro_F1": 0.626078044966773,
+    "micro_P": 0.6865079365079365,
+    "micro_R": 0.6851485148514852,
+    "micro_F1": 0.6858275520317146
+  },
+  "val_at_conf_uncertain": {
+    "conf": 0.05,
+    "macro_F1": 0.5133786910116627,
+    "micro_P": 0.39943476212906265,
+    "micro_R": 0.8396039603960396,
+    "micro_F1": 0.5413341844877114
+  },
+  "selection_rule": {
+    "conf_action": "Maximizes val macro-F1 at IoU=0.50 within [0.15, 0.75].",
+    "conf_uncertain": "Maximizes val micro-recall below conf_action while keeping val micro-precision >= 0.25."
+  },
+  "weights": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.pt",
+  "imgsz": 640
+}

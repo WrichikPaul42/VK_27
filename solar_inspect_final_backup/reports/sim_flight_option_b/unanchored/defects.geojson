@@ -1,0 +1,1069 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending.",
+    "n_total_defects": 32,
+    "n_confirmed": 12,
+    "n_unconfirmed": 20,
+    "label": "Simulated pipeline integration test, not field validation",
+    "anchored": false
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884172,
+          21.146014
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0001",
+        "status": "confirmed",
+        "class_name": "MultiHotSpot",
+        "priority": "High",
+        "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+        "supporting_frames": 51,
+        "total_detections": 51,
+        "first_seen_s": 12.7,
+        "last_seen_s": 37.1,
+        "time_span_s": 24.4,
+        "mean_confidence": 0.7805,
+        "max_confidence": 0.9349,
+        "lat": 21.146014,
+        "lon": 79.0884172,
+        "east_m": 22.5589,
+        "north_m": 23.6966,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R08_C08",
+        "panel_distance_m": 1.248,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883454,
+          21.1459013
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0002",
+        "status": "confirmed",
+        "class_name": "MultiHotSpot",
+        "priority": "High",
+        "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+        "supporting_frames": 47,
+        "total_detections": 47,
+        "first_seen_s": 1.3,
+        "last_seen_s": 25.7,
+        "time_span_s": 24.4,
+        "mean_confidence": 0.7631,
+        "max_confidence": 0.8862,
+        "lat": 21.1459013,
+        "lon": 79.0883454,
+        "east_m": 15.099,
+        "north_m": 11.2121,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R03_C05",
+        "panel_distance_m": 1.222,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884659,
+          21.1459692
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0003",
+        "status": "confirmed",
+        "class_name": "MultiByPassed",
+        "priority": "High",
+        "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection for shading or junction-box faults and perform electrical diagnostics to determine appropriate maintenance.",
+        "supporting_frames": 57,
+        "total_detections": 57,
+        "first_seen_s": 24.7,
+        "last_seen_s": 38.5,
+        "time_span_s": 13.8,
+        "mean_confidence": 0.7497,
+        "max_confidence": 0.8792,
+        "lat": 21.1459692,
+        "lon": 79.0884659,
+        "east_m": 27.6173,
+        "north_m": 18.7388,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R06_C10",
+        "panel_distance_m": 1.221,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882972,
+          21.1459499
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0004",
+        "status": "confirmed",
+        "class_name": "StringOpenCircuit",
+        "priority": "High",
+        "suggested_action": "Suggested triage for human review (operator policy): Inspect string combiner fuses, DC disconnects, home-run cabling, and inverter string telemetry before physical panel work.",
+        "supporting_frames": 63,
+        "total_detections": 63,
+        "first_seen_s": 2.1,
+        "last_seen_s": 17.5,
+        "time_span_s": 15.4,
+        "mean_confidence": 0.7469,
+        "max_confidence": 0.9303,
+        "lat": 21.1459499,
+        "lon": 79.0882972,
+        "east_m": 10.0969,
+        "north_m": 16.5914,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R05_C03",
+        "panel_distance_m": 1.46,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884349,
+          21.1459239
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0005",
+        "status": "confirmed",
+        "class_name": "MultiDiode",
+        "priority": "High",
+        "suggested_action": "Suggested triage for human review (operator policy): Prioritize technician ground inspection of junction box and substring electrical health to evaluate service or warranty options.",
+        "supporting_frames": 65,
+        "total_detections": 65,
+        "first_seen_s": 23.2,
+        "last_seen_s": 40.1,
+        "time_span_s": 16.9,
+        "mean_confidence": 0.7372,
+        "max_confidence": 0.95,
+        "lat": 21.1459239,
+        "lon": 79.0884349,
+        "east_m": 24.398,
+        "north_m": 13.7222,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R04_C08",
+        "panel_distance_m": 1.007,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883933,
+          21.145856
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0006",
+        "status": "confirmed",
+        "class_name": "SingleDiode",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.",
+        "supporting_frames": 49,
+        "total_detections": 49,
+        "first_seen_s": 17.1,
+        "last_seen_s": 24.2,
+        "time_span_s": 7.1,
+        "mean_confidence": 0.7771,
+        "max_confidence": 0.9566,
+        "lat": 21.145856,
+        "lon": 79.0883933,
+        "east_m": 20.0781,
+        "north_m": 6.2057,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R01_C07",
+        "panel_distance_m": 1.236,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882902,
+          21.1460597
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0007",
+        "status": "confirmed",
+        "class_name": "SingleDiode",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.",
+        "supporting_frames": 58,
+        "total_detections": 58,
+        "first_seen_s": 5.7,
+        "last_seen_s": 14.0,
+        "time_span_s": 8.3,
+        "mean_confidence": 0.7719,
+        "max_confidence": 0.9639,
+        "lat": 21.1460597,
+        "lon": 79.0882902,
+        "east_m": 9.3718,
+        "north_m": 28.7563,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R10_C02",
+        "panel_distance_m": 1.01,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883143,
+          21.1460179
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0008",
+        "status": "confirmed",
+        "class_name": "SingleByPassed",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Check for linear shading across the affected substring; if unshaded, schedule technician electrical check of the bypass diode and substring.",
+        "supporting_frames": 56,
+        "total_detections": 56,
+        "first_seen_s": 4.4,
+        "last_seen_s": 15.1,
+        "time_span_s": 10.7,
+        "mean_confidence": 0.7697,
+        "max_confidence": 0.98,
+        "lat": 21.1460179,
+        "lon": 79.0883143,
+        "east_m": 11.876,
+        "north_m": 24.1246,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R08_C03",
+        "panel_distance_m": 1.293,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882908,
+          21.1458561
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0009",
+        "status": "confirmed",
+        "class_name": "SingleHotSpot",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+        "supporting_frames": 51,
+        "total_detections": 51,
+        "first_seen_s": 0.0,
+        "last_seen_s": 19.7,
+        "time_span_s": 19.7,
+        "mean_confidence": 0.7696,
+        "max_confidence": 0.98,
+        "lat": 21.1458561,
+        "lon": 79.0882908,
+        "east_m": 9.4349,
+        "north_m": 6.2099,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R01_C02",
+        "panel_distance_m": 1.027,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883627,
+          21.1459689
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0010",
+        "status": "confirmed",
+        "class_name": "SingleHotSpot",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+        "supporting_frames": 57,
+        "total_detections": 57,
+        "first_seen_s": 13.5,
+        "last_seen_s": 27.9,
+        "time_span_s": 14.4,
+        "mean_confidence": 0.7616,
+        "max_confidence": 0.98,
+        "lat": 21.1459689,
+        "lon": 79.0883627,
+        "east_m": 16.8946,
+        "north_m": 18.6952,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R06_C05",
+        "panel_distance_m": 0.987,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884588,
+          21.1458597
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0011",
+        "status": "confirmed",
+        "class_name": "SingleByPassed",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Check for linear shading across the affected substring; if unshaded, schedule technician electrical check of the bypass diode and substring.",
+        "supporting_frames": 47,
+        "total_detections": 47,
+        "first_seen_s": 21.8,
+        "last_seen_s": 41.5,
+        "time_span_s": 19.7,
+        "mean_confidence": 0.7591,
+        "max_confidence": 0.98,
+        "lat": 21.1458597,
+        "lon": 79.0884588,
+        "east_m": 26.8864,
+        "north_m": 6.6152,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R01_C09",
+        "panel_distance_m": 1.291,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884657,
+          21.1460625
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0012",
+        "status": "confirmed",
+        "class_name": "SingleHotSpot",
+        "priority": "Medium",
+        "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+        "supporting_frames": 55,
+        "total_detections": 55,
+        "first_seen_s": 27.7,
+        "last_seen_s": 35.8,
+        "time_span_s": 8.1,
+        "mean_confidence": 0.7552,
+        "max_confidence": 0.9683,
+        "lat": 21.1460625,
+        "lon": 79.0884657,
+        "east_m": 27.5935,
+        "north_m": 29.0639,
+        "estimated_position_uncertainty_m": 1.402,
+        "panel_id": "R10_C10",
+        "panel_distance_m": 1.443,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884725,
+          21.1460472
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0013",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 35.3,
+        "last_seen_s": 35.3,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6819,
+        "max_confidence": 0.6819,
+        "lat": 21.1460472,
+        "lon": 79.0884725,
+        "east_m": 28.3016,
+        "north_m": 27.3716,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R10_C10",
+        "panel_distance_m": 0.769,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882368,
+          21.1459651
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0014",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 3.2,
+        "last_seen_s": 3.2,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6744,
+        "max_confidence": 0.6744,
+        "lat": 21.1459651,
+        "lon": 79.0882368,
+        "east_m": 3.8266,
+        "north_m": 18.2835,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R06_C01",
+        "panel_distance_m": 2.319,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0885085,
+          21.1461021
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0015",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleHotSpot",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 33.6,
+        "last_seen_s": 33.6,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6667,
+        "max_confidence": 0.6667,
+        "lat": 21.1461021,
+        "lon": 79.0885085,
+        "east_m": 32.0447,
+        "north_m": 33.4521,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R10_C10",
+        "panel_distance_m": 6.376,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883597,
+          21.1461141
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0016",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleHotSpot",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 30.1,
+        "last_seen_s": 30.1,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6566,
+        "max_confidence": 0.6566,
+        "lat": 21.1461141,
+        "lon": 79.0883597,
+        "east_m": 16.5901,
+        "north_m": 34.7768,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R10_C05",
+        "panel_distance_m": 6.727,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883607,
+          21.1459766
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0017",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 27.9,
+        "last_seen_s": 27.9,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6563,
+        "max_confidence": 0.6563,
+        "lat": 21.1459766,
+        "lon": 79.0883607,
+        "east_m": 16.6951,
+        "north_m": 19.5554,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R07_C05",
+        "panel_distance_m": 1.155,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884254,
+          21.1460534
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0018",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleDiode",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 29.6,
+        "last_seen_s": 29.6,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6533,
+        "max_confidence": 0.6533,
+        "lat": 21.1460534,
+        "lon": 79.0884254,
+        "east_m": 23.4085,
+        "north_m": 28.0534,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R10_C08",
+        "panel_distance_m": 0.0,
+        "layout_status": "matched_inside_polygon",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883847,
+          21.1458851
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0019",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 16.9,
+        "last_seen_s": 16.9,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6529,
+        "max_confidence": 0.6529,
+        "lat": 21.1458851,
+        "lon": 79.0883847,
+        "east_m": 19.1833,
+        "north_m": 9.4209,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R03_C06",
+        "panel_distance_m": 1.269,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884152,
+          21.145813
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0020",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 22.2,
+        "last_seen_s": 22.2,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.652,
+        "max_confidence": 0.652,
+        "lat": 21.145813,
+        "lon": 79.0884152,
+        "east_m": 22.3546,
+        "north_m": 1.4341,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R01_C07",
+        "panel_distance_m": 4.307,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882517,
+          21.1458963
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0021",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleHotSpot",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 3.0,
+        "last_seen_s": 3.0,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6286,
+        "max_confidence": 0.6286,
+        "lat": 21.1458963,
+        "lon": 79.0882517,
+        "east_m": 5.3702,
+        "north_m": 10.6593,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R03_C01",
+        "panel_distance_m": 0.0,
+        "layout_status": "matched_inside_polygon",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883808,
+          21.1460267
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0022",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 29.1,
+        "last_seen_s": 29.1,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.6126,
+        "max_confidence": 0.6126,
+        "lat": 21.1460267,
+        "lon": 79.0883808,
+        "east_m": 18.784,
+        "north_m": 25.1027,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R09_C06",
+        "panel_distance_m": 0.0,
+        "layout_status": "matched_inside_polygon",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883086,
+          21.1458819
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0023",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleDiode",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 18.0,
+        "last_seen_s": 18.0,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.5949,
+        "max_confidence": 0.5949,
+        "lat": 21.1458819,
+        "lon": 79.0883086,
+        "east_m": 11.2832,
+        "north_m": 9.0629,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R02_C03",
+        "panel_distance_m": 1.009,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884172,
+          21.1459741
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0024",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 26.1,
+        "last_seen_s": 26.1,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.5909,
+        "max_confidence": 0.5909,
+        "lat": 21.1459741,
+        "lon": 79.0884172,
+        "east_m": 22.5596,
+        "north_m": 19.2806,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R06_C08",
+        "panel_distance_m": 1.623,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0885243,
+          21.1458833
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0025",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleHotSpot",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 39.9,
+        "last_seen_s": 39.9,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.5634,
+        "max_confidence": 0.5634,
+        "lat": 21.1458833,
+        "lon": 79.0885243,
+        "east_m": 33.6862,
+        "north_m": 9.2282,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R02_C10",
+        "panel_distance_m": 5.183,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884371,
+          21.1458713
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0026",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleDiode",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 22.1,
+        "last_seen_s": 22.1,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.5466,
+        "max_confidence": 0.5466,
+        "lat": 21.1458713,
+        "lon": 79.0884371,
+        "east_m": 24.6242,
+        "north_m": 7.8963,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R02_C08",
+        "panel_distance_m": 0.0,
+        "layout_status": "matched_inside_polygon",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884938,
+          21.1460389
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0027",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleDiode",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 35.8,
+        "last_seen_s": 35.8,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.5232,
+        "max_confidence": 0.5232,
+        "lat": 21.1460389,
+        "lon": 79.0884938,
+        "east_m": 30.5137,
+        "north_m": 26.4504,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R09_C10",
+        "panel_distance_m": 2.077,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0884797,
+          21.1461365
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0028",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 30.6,
+        "last_seen_s": 30.6,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.5046,
+        "max_confidence": 0.5046,
+        "lat": 21.1461365,
+        "lon": 79.0884797,
+        "east_m": 29.0524,
+        "north_m": 37.2581,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R10_C10",
+        "panel_distance_m": 9.203,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0883223,
+          21.1460292
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0029",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleHotSpot",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 6.9,
+        "last_seen_s": 6.9,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.4967,
+        "max_confidence": 0.4967,
+        "lat": 21.1460292,
+        "lon": 79.0883223,
+        "east_m": 12.7007,
+        "north_m": 25.3783,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R09_C04",
+        "panel_distance_m": 0.0,
+        "layout_status": "matched_inside_polygon",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882447,
+          21.145875
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0030",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleByPassed",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 2.9,
+        "last_seen_s": 2.9,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.4944,
+        "max_confidence": 0.4944,
+        "lat": 21.145875,
+        "lon": 79.0882447,
+        "east_m": 4.6468,
+        "north_m": 8.3033,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R02_C01",
+        "panel_distance_m": 1.507,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882903,
+          21.1458874
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0031",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleHotSpot",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 16.7,
+        "last_seen_s": 16.7,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.4915,
+        "max_confidence": 0.4915,
+        "lat": 21.1458874,
+        "lon": 79.0882903,
+        "east_m": 9.3844,
+        "north_m": 9.6718,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R03_C02",
+        "panel_distance_m": 1.166,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0882513,
+          21.1459984
+        ]
+      },
+      "properties": {
+        "defect_id": "DEF_0032",
+        "status": "unconfirmed, needs re-survey",
+        "class_name": "SingleHotSpot",
+        "priority": "Review",
+        "suggested_action": "Suggested triage for human review (operator policy): Unconfirmed single/brief detection (1 frame(s), 0.00s span) \u2014 needs re-survey or manual review before field action.",
+        "supporting_frames": 1,
+        "total_detections": 1,
+        "first_seen_s": 4.5,
+        "last_seen_s": 4.5,
+        "time_span_s": 0.0,
+        "mean_confidence": 0.4812,
+        "max_confidence": 0.4812,
+        "lat": 21.1459984,
+        "lon": 79.0882513,
+        "east_m": 5.3317,
+        "north_m": 21.9631,
+        "estimated_position_uncertainty_m": 1.477,
+        "panel_id": "R08_C01",
+        "panel_distance_m": 1.364,
+        "layout_status": "matched_nearest_panel",
+        "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 field validation, lens calibration, and cross-site generalization are pending."
+      }
+    }
+  ]
+}

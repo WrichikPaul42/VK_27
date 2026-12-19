@@ -1,0 +1,244 @@
+{
+  "workspace": "/kaggle/working/solar_inspect",
+  "environment": {
+    "python_version": "3.13.16",
+    "torch_version": "2.11.0+cu130",
+    "cuda_available": true,
+    "gpu_count": 2,
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "libraries": {
+      "ultralytics": "8.4.250",
+      "sahi": "0.15.0",
+      "timm": "1.0.30",
+      "opencv": "4.14.0",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scikit_learn": "1.6.1",
+      "imagehash": "4.3.2",
+      "kagglehub": "1.0.3"
+    },
+    "ultralytics_train_args": {
+      "scale": {
+        "present": true,
+        "default": 0.5,
+        "type": "float"
+      },
+      "mosaic": {
+        "present": true,
+        "default": 1.0,
+        "type": "float"
+      },
+      "multi_scale": {
+        "present": true,
+        "default": 0.0,
+        "type": "float"
+      },
+      "imgsz": {
+        "present": true,
+        "default": 640,
+        "type": "int"
+      },
+      "resume": {
+        "present": true,
+        "default": false,
+        "type": "bool"
+      },
+      "save_period": {
+        "present": true,
+        "default": -1,
+        "type": "int"
+      },
+      "device": {
+        "present": true,
+        "default": null,
+        "type": "NoneType"
+      },
+      "seed": {
+        "present": true,
+        "default": 0,
+        "type": "int"
+      },
+      "hsv_v": {
+        "present": true,
+        "default": 0.4,
+        "type": "float"
+      }
+    },
+    "sahi_registered_model_types": [
+      "detectron2",
+      "huggingface",
+      "huggingface_segmentation",
+      "libreyolo",
+      "mmdet",
+      "roboflow",
+      "rtdetr",
+      "torchvision",
+      "ultralytics",
+      "yolo-world",
+      "yoloe",
+      "yolov5"
+    ]
+  },
+  "dataset": {
+    "dataset_id": "pkdarabi/solarpanel",
+    "dataset_license": "MIT License (per Kaggle dataset card for pkdarabi/solarpanel)",
+    "dataset_root": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet",
+    "selected_data_yaml": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/data.yaml",
+    "all_candidate_yamls": [
+      "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/data.yaml"
+    ],
+    "raw_data_yaml": {
+      "train": "../train/images",
+      "val": "../valid/images",
+      "test": "../test/images",
+      "nc": 8,
+      "names": [
+        "MultiByPassed",
+        "MultiDiode",
+        "MultiHotSpot",
+        "SingleByPassed",
+        "SingleDiode",
+        "SingleHotSpot",
+        "StringOpenCircuit",
+        "StringReversedPolarity"
+      ],
+      "roboflow": {
+        "workspace": "solarpanels-odahn",
+        "project": "anomalies-detection-blv72",
+        "version": 14,
+        "license": "Private",
+        "url": "https://app.roboflow.com/solarpanels-odahn/anomalies-detection-blv72/14"
+      }
+    },
+    "resolved_split_paths": {
+      "train": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/train/images",
+      "val": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/valid/images",
+      "test": "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/test/images"
+    },
+    "class_names": {
+      "0": "MultiByPassed",
+      "1": "MultiDiode",
+      "2": "MultiHotSpot",
+      "3": "SingleByPassed",
+      "4": "SingleDiode",
+      "5": "SingleHotSpot",
+      "6": "StringOpenCircuit",
+      "7": "StringReversedPolarity"
+    },
+    "num_classes": 8,
+    "bundled_docs_or_licenses": [
+      "/kaggle/input/datasets/pkdarabi/solarpanel/ImageSet/README.txt"
+    ],
+    "splits": {
+      "train": {
+        "image_count": 6924,
+        "unreadable_images": 0,
+        "missing_label_files": 0,
+        "empty_label_files": 7,
+        "bbox_instances": 19689,
+        "polygon_or_obb_instances": 156,
+        "malformed_lines": 0,
+        "unknown_class_ids": {},
+        "top_resolutions": {
+          "640x640": 6924
+        },
+        "image_modes": {
+          "RGB": 6924
+        },
+        "bbox_size_summary": {
+          "median_norm_w": 0.0658,
+          "median_norm_h": 0.072,
+          "p10_min_norm_side": 0.0285,
+          "median_min_norm_side": 0.0411
+        },
+        "per_class_counts": {
+          "MultiByPassed": 357,
+          "MultiDiode": 969,
+          "MultiHotSpot": 5081,
+          "SingleByPassed": 2978,
+          "SingleDiode": 1844,
+          "SingleHotSpot": 7311,
+          "StringOpenCircuit": 1197,
+          "StringReversedPolarity": 108
+        }
+      },
+      "val": {
+        "image_count": 400,
+        "unreadable_images": 0,
+        "missing_label_files": 0,
+        "empty_label_files": 0,
+        "bbox_instances": 1119,
+        "polygon_or_obb_instances": 0,
+        "malformed_lines": 0,
+        "unknown_class_ids": {},
+        "top_resolutions": {
+          "640x640": 400
+        },
+        "image_modes": {
+          "RGB": 400
+        },
+        "bbox_size_summary": {
+          "median_norm_w": 0.0641,
+          "median_norm_h": 0.0836,
+          "p10_min_norm_side": 0.0312,
+          "median_min_norm_side": 0.0531
+        },
+        "per_class_counts": {
+          "MultiByPassed": 34,
+          "MultiDiode": 77,
+          "MultiHotSpot": 209,
+          "SingleByPassed": 263,
+          "SingleDiode": 128,
+          "SingleHotSpot": 323,
+          "StringOpenCircuit": 69,
+          "StringReversedPolarity": 16
+        }
+      },
+      "test": {
+        "image_count": 15,
+        "unreadable_images": 0,
+        "missing_label_files": 0,
+        "empty_label_files": 0,
+        "bbox_instances": 31,
+        "polygon_or_obb_instances": 0,
+        "malformed_lines": 0,
+        "unknown_class_ids": {},
+        "top_resolutions": {
+          "640x640": 15
+        },
+        "image_modes": {
+          "RGB": 15
+        },
+        "bbox_size_summary": {
+          "median_norm_w": 0.0711,
+          "median_norm_h": 0.0906,
+          "p10_min_norm_side": 0.0289,
+          "median_min_norm_side": 0.0648
+        },
+        "per_class_counts": {
+          "MultiByPassed": 0,
+          "MultiDiode": 1,
+          "MultiHotSpot": 7,
+          "SingleByPassed": 11,
+          "SingleDiode": 10,
+          "SingleHotSpot": 2,
+          "StringOpenCircuit": 0,
+          "StringReversedPolarity": 0
+        }
+      }
+    },
+    "total_per_class_counts": {
+      "MultiByPassed": 391,
+      "MultiDiode": 1047,
+      "MultiHotSpot": 5297,
+      "SingleByPassed": 3252,
+      "SingleDiode": 1982,
+      "SingleHotSpot": 7636,
+      "StringOpenCircuit": 1266,
+      "StringReversedPolarity": 124
+    }
+  }
+}

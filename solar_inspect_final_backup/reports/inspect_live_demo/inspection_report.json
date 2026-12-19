@@ -1,0 +1,514 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-19T22:43:12.554431+00:00",
+  "policy_banner": "Suggested triage for human review (operator policy)",
+  "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 and cross-site validation are pending.",
+  "gsd_basis": "C13 spec, dataset GSD unknown",
+  "image_path": "/kaggle/working/solar_inspect/dataset_clean/val/images/test_07330.jpg",
+  "image_width_px": 640,
+  "image_height_px": 640,
+  "weights": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.pt",
+  "conf_action": 0.33,
+  "conf_uncertain": 0.05,
+  "threshold_source": "/kaggle/working/solar_inspect/reports/val_thresholds.json",
+  "gsd_and_sahi": {
+    "altitude_m": 18.0,
+    "gsd_m_per_px": 0.023736,
+    "gsd_cm_per_px": 2.374,
+    "gsd_basis": "C13 spec, dataset GSD unknown",
+    "expected_single_cell_px": 6.32,
+    "expected_module_length_px": 95.63,
+    "expected_module_width_px": 47.61,
+    "sahi_min_cell_px_threshold": 8.0,
+    "sahi_threshold_is_heuristic": true,
+    "sahi_threshold_source": "initial_spec_default_to_be_updated_from_task_1e_val_scale_proxy",
+    "use_sahi": true,
+    "inference_mode": "sahi_sliced",
+    "sahi_model_type": "ultralytics",
+    "slice_height": 320,
+    "slice_width": 320,
+    "overlap_height_ratio": 0.25,
+    "overlap_width_ratio": 0.25,
+    "decision_reason": "Heuristic SAHI trigger: expected single-cell size (6.32 px at 18.0 m AGL) < threshold (8.00 px); module footprint ~95.6x47.6 px. (C13 spec, dataset GSD unknown.)"
+  },
+  "rgb_crosscheck": {
+    "predicted_label": "Dusty",
+    "confidence": 0.9871,
+    "rgb_image": "/kaggle/input/datasets/pythonafroz/solar-panel-images/Faulty_solar_panel/Dusty/Dust (1).jpg",
+    "caveat": "Track B RGB classifier trained on close-up photos; unvalidated at 18 m drone GSD."
+  },
+  "summary_counts": {
+    "total": 22,
+    "actionable": 6,
+    "uncertain": 16
+  },
+  "findings": [
+    {
+      "detection_id": "DET_001",
+      "class_name": "SingleDiode",
+      "confidence": 0.925,
+      "bbox_xyxy": [
+        449.39,
+        135.0,
+        575.26,
+        181.34
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.",
+      "pattern_note": "Localized thermal pattern near junction box or single bypass-diode region.",
+      "field_checks": [
+        "Inspect junction box enclosure and DC connectors for heat marks or loose seating.",
+        "Run electrical diagnostics on the affected substring and bypass diode."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_002",
+      "class_name": "SingleDiode",
+      "confidence": 0.9139,
+      "bbox_xyxy": [
+        48.95,
+        137.03,
+        170.72,
+        181.28
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.",
+      "pattern_note": "Localized thermal pattern near junction box or single bypass-diode region.",
+      "field_checks": [
+        "Inspect junction box enclosure and DC connectors for heat marks or loose seating.",
+        "Run electrical diagnostics on the affected substring and bypass diode."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_003",
+      "class_name": "MultiDiode",
+      "confidence": 0.8224,
+      "bbox_xyxy": [
+        312.41,
+        136.47,
+        443.4,
+        183.68
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "High",
+      "suggested_action": "Suggested triage for human review (operator policy): Prioritize technician ground inspection of junction box and substring electrical health to evaluate service or warranty options.",
+      "pattern_note": "Thermal pattern spanning multiple diode/substring regions on a module.",
+      "field_checks": [
+        "Verify junction box integrity and check for wiring or connector faults.",
+        "Perform IV-curve trace and open-circuit voltage check on the affected module."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_004",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.6272,
+      "bbox_xyxy": [
+        45.77,
+        137.16,
+        173.1,
+        182.51
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "High",
+      "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": "possible soiling: clean, then re-survey to confirm (do not auto-downgrade thermal alert; RGB classifier is trained on close-up photos and unvalidated at drone GSD)."
+    },
+    {
+      "detection_id": "DET_005",
+      "class_name": "SingleByPassed",
+      "confidence": 0.5766,
+      "bbox_xyxy": [
+        310.95,
+        280.23,
+        437.69,
+        325.11
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for linear shading across the affected substring; if unshaded, schedule technician electrical check of the bypass diode and substring.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_006",
+      "class_name": "SingleByPassed",
+      "confidence": 0.4023,
+      "bbox_xyxy": [
+        177.75,
+        586.97,
+        301.56,
+        629.88
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for linear shading across the affected substring; if unshaded, schedule technician electrical check of the bypass diode and substring.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_007",
+      "class_name": "SingleByPassed",
+      "confidence": 0.2948,
+      "bbox_xyxy": [
+        43.06,
+        587.08,
+        172.79,
+        630.48
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_008",
+      "class_name": "SingleByPassed",
+      "confidence": 0.2625,
+      "bbox_xyxy": [
+        580.65,
+        278.26,
+        640.0,
+        324.81
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_009",
+      "class_name": "SingleByPassed",
+      "confidence": 0.2384,
+      "bbox_xyxy": [
+        582.52,
+        539.16,
+        640.0,
+        559.72
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_010",
+      "class_name": "SingleDiode",
+      "confidence": 0.1903,
+      "bbox_xyxy": [
+        309.85,
+        136.43,
+        445.65,
+        184.33
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Localized thermal pattern near junction box or single bypass-diode region.",
+      "field_checks": [
+        "Inspect junction box enclosure and DC connectors for heat marks or loose seating.",
+        "Run electrical diagnostics on the affected substring and bypass diode."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_011",
+      "class_name": "SingleDiode",
+      "confidence": 0.168,
+      "bbox_xyxy": [
+        240.45,
+        280.92,
+        304.61,
+        324.72
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Localized thermal pattern near junction box or single bypass-diode region.",
+      "field_checks": [
+        "Inspect junction box enclosure and DC connectors for heat marks or loose seating.",
+        "Run electrical diagnostics on the affected substring and bypass diode."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_012",
+      "class_name": "SingleByPassed",
+      "confidence": 0.1641,
+      "bbox_xyxy": [
+        447.69,
+        538.78,
+        573.83,
+        560.0
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_013",
+      "class_name": "SingleByPassed",
+      "confidence": 0.1579,
+      "bbox_xyxy": [
+        447.27,
+        587.01,
+        576.8,
+        630.39
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_014",
+      "class_name": "SingleByPassed",
+      "confidence": 0.1256,
+      "bbox_xyxy": [
+        176.75,
+        538.66,
+        294.7,
+        560.0
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_015",
+      "class_name": "SingleByPassed",
+      "confidence": 0.1038,
+      "bbox_xyxy": [
+        42.97,
+        538.7,
+        169.53,
+        560.0
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_016",
+      "class_name": "SingleByPassed",
+      "confidence": 0.103,
+      "bbox_xyxy": [
+        178.47,
+        281.44,
+        304.48,
+        320.0
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_017",
+      "class_name": "MultiDiode",
+      "confidence": 0.0956,
+      "bbox_xyxy": [
+        312.87,
+        160.56,
+        441.42,
+        184.3
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Thermal pattern spanning multiple diode/substring regions on a module.",
+      "field_checks": [
+        "Verify junction box integrity and check for wiring or connector faults.",
+        "Perform IV-curve trace and open-circuit voltage check on the affected module."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_018",
+      "class_name": "SingleByPassed",
+      "confidence": 0.0861,
+      "bbox_xyxy": [
+        446.69,
+        489.57,
+        577.27,
+        535.26
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_019",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.0686,
+      "bbox_xyxy": [
+        52.47,
+        0.02,
+        181.83,
+        26.73
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": "possible soiling: clean, then re-survey to confirm (do not auto-downgrade thermal alert; RGB classifier is trained on close-up photos and unvalidated at drone GSD)."
+    },
+    {
+      "detection_id": "DET_020",
+      "class_name": "SingleByPassed",
+      "confidence": 0.0684,
+      "bbox_xyxy": [
+        309.81,
+        586.5,
+        436.03,
+        630.44
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_021",
+      "class_name": "SingleByPassed",
+      "confidence": 0.0646,
+      "bbox_xyxy": [
+        444.71,
+        440.9,
+        580.31,
+        487.57
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_022",
+      "class_name": "SingleByPassed",
+      "confidence": 0.0585,
+      "bbox_xyxy": [
+        581.47,
+        587.4,
+        639.99,
+        630.46
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Uniformly warm substring band consistent with a single active bypass path.",
+      "field_checks": [
+        "Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.",
+        "Test substring voltage and bypass diode state under load."
+      ],
+      "rgb_crosscheck_note": null
+    }
+  ],
+  "artifacts": {
+    "annotated_image": "/kaggle/working/solar_inspect/reports/inspect_live_demo/annotated.jpg",
+    "report_json": "/kaggle/working/solar_inspect/reports/inspect_live_demo/inspection_report.json",
+    "summary_txt": "/kaggle/working/solar_inspect/reports/inspect_live_demo/inspection_summary.txt"
+  }
+}

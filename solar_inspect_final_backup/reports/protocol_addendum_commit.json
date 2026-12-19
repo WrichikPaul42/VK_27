@@ -1,0 +1,13 @@
+{
+  "committed_utc": "2026-12-19T18:19:13Z",
+  "protocol_addendum_path": "/kaggle/working/solar_inspect/PROTOCOL_ADDENDUM.md",
+  "protocol_addendum_sha256": "4f003295867b9296f318ab1e8c284df2b623c15084907720ff9f85674a502340",
+  "sensor_config_path": "/kaggle/working/solar_inspect/configs/sensor_c13.yaml",
+  "sensor_config_sha256": "cb47f0c5269ab5a14f5e4d93d51a543855feca68d7aca639e669674cf8d689e9",
+  "locked_frozen_test_sha256": "21fe19fd79f37951e1ab08eac78552f545deff6323bf41e3977badadbf8885ad",
+  "gsd_check_m_per_px": {
+    "at_12m": 0.01582,
+    "at_18m": 0.02374,
+    "at_26m": 0.03429
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "split_used": "val_only",
+  "test_touched": false,
+  "weights": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.pt",
+  "imgsz": 640,
+  "conf_action": 0.25,
+  "conf_uncertain": 0.1,
+  "threshold_source": "cli_or_default",
+  "elapsed_sec": 58.0,
+  "task_1c_failure_gallery": {
+    "rendered_30_dir": "/kaggle/working/solar_inspect/reports/audit_1c_failure_gallery",
+    "top12_grid_png": "/kaggle/working/solar_inspect/reports/audit_1c_top12_mistakes_grid.png",
+    "total_fp": 343,
+    "border_20px_fp": 112,
+    "fp_by_class": {
+      "SingleHotSpot": 100,
+      "StringOpenCircuit": 41,
+      "MultiDiode": 12,
+      "SingleDiode": 53,
+      "MultiHotSpot": 97,
+      "StringReversedPolarity": 6,
+      "SingleByPassed": 26,
+      "MultiByPassed": 8
+    },
+    "fn_by_class": {
+      "SingleDiode": 19,
+      "SingleHotSpot": 68,
+      "MultiByPassed": 5,
+      "MultiHotSpot": 55,
+      "SingleByPassed": 23,
+      "MultiDiode": 35,
+      "StringOpenCircuit": 9,
+      "StringReversedPolarity": 7
+    },
+    "wrong_class_pairs": {
+      "MultiDiode -> MultiHotSpot": 8,
+      "MultiDiode -> SingleDiode": 8,
+      "MultiHotSpot -> SingleHotSpot": 22,
+      "MultiHotSpot -> SingleDiode": 15,
+      "MultiHotSpot -> MultiDiode": 3,
+      "SingleHotSpot -> MultiHotSpot": 8,
+      "SingleHotSpot -> SingleByPassed": 1,
+      "SingleDiode -> MultiHotSpot": 13,
+      "MultiByPassed -> SingleByPassed": 1,
+      "MultiHotSpot -> SingleByPassed": 1,
+      "SingleDiode -> SingleByPassed": 2,
+      "StringOpenCircuit -> MultiHotSpot": 1,
+      "StringReversedPolarity -> StringOpenCircuit": 1,
+      "SingleByPassed -> MultiHotSpot": 2,
+      "SingleHotSpot -> SingleDiode": 1
+    },
+    "top_10_worst_images": [
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_05799.jpg",
+        "n_gt": 13,
+        "n_tp": 2,
+        "n_fp": 6,
+        "n_fn": 9,
+        "n_wrong_cls": 2,
+        "error_score": 18.0,
+        "max_fp_conf": 0.4524584114551544
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_06111.jpg",
+        "n_gt": 17,
+        "n_tp": 0,
+        "n_fp": 0,
+        "n_fn": 17,
+        "n_wrong_cls": 0,
+        "error_score": 17.0,
+        "max_fp_conf": 0.0
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_06323.jpg",
+        "n_gt": 8,
+        "n_tp": 5,
+        "n_fp": 14,
+        "n_fn": 3,
+        "n_wrong_cls": 0,
+        "error_score": 17.0,
+        "max_fp_conf": 0.6204196810722351
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/val_07202.jpg",
+        "n_gt": 8,
+        "n_tp": 3,
+        "n_fp": 8,
+        "n_fn": 4,
+        "n_wrong_cls": 1,
+        "error_score": 13.5,
+        "max_fp_conf": 0.7743234634399414
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_00387.jpg",
+        "n_gt": 9,
+        "n_tp": 2,
+        "n_fp": 5,
+        "n_fn": 5,
+        "n_wrong_cls": 2,
+        "error_score": 13.0,
+        "max_fp_conf": 0.48802119493484497
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_00459.jpg",
+        "n_gt": 8,
+        "n_tp": 1,
+        "n_fp": 4,
+        "n_fn": 3,
+        "n_wrong_cls": 4,
+        "error_score": 13.0,
+        "max_fp_conf": 0.35404321551322937
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_05208.jpg",
+        "n_gt": 16,
+        "n_tp": 8,
+        "n_fp": 1,
+        "n_fn": 2,
+        "n_wrong_cls": 6,
+        "error_score": 12.0,
+        "max_fp_conf": 0.6796829700469971
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_05517.jpg",
+        "n_gt": 12,
+        "n_tp": 0,
+        "n_fp": 0,
+        "n_fn": 12,
+        "n_wrong_cls": 0,
+        "error_score": 12.0,
+        "max_fp_conf": 0.0
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_00096.jpg",
+        "n_gt": 7,
+        "n_tp": 1,
+        "n_fp": 3,
+        "n_fn": 2,
+        "n_wrong_cls": 4,
+        "error_score": 11.0,
+        "max_fp_conf": 0.4091276526451111
+      },
+      {
+        "image": "/kaggle/working/solar_inspect/dataset_clean/val/images/train_04339.jpg",
+        "n_gt": 5,
+        "n_tp": 0,
+        "n_fp": 4,
+        "n_fn": 1,
+        "n_wrong_cls": 4,
+        "error_score": 11.0,
+        "max_fp_conf": 0.6155291795730591
+      }
+    ]
+  },
+  "task_1d_false_alarms": {
+    "in_sample_threshold_caveat": "conf_action and conf_uncertain were tuned on val; val false-alarm metrics are optimistic/in-sample.",
+    "empty_val_images": {
+      "n_images": 1,
+      "detections_ge_conf_action": 3,
+      "detections_per_image_ge_conf_action": 3.0,
+      "detections_in_uncertain_band": 0,
+      "detections_per_image_uncertain_band": 0.0,
+      "conf_hist_bins": [
+        "0.05-0.15",
+        "0.15-0.25",
+        "0.25-0.35",
+        "0.35-0.50",
+        "0.50-0.70",
+        "0.70-1.00"
+      ],
+      "conf_hist_counts": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    "no_gt_val_crops_native_256px": {
+      "n_images": 80,
+      "detections_ge_conf_action": 13,
+      "detections_per_image_ge_conf_action": 0.1625,
+      "detections_in_uncertain_band": 9,
+      "detections_per_image_uncertain_band": 0.1125,
+      "conf_hist_bins": [
+        "0.05-0.15",
+        "0.15-0.25",
+        "0.25-0.35",
+        "0.35-0.50",
+        "0.50-0.70",
+        "0.70-1.00"
+      ],
+      "conf_hist_counts": [
+        28,
+        2,
+        1,
+        7,
+        3,
+        2
+      ],
+      "crop_size_px": 256,
+      "gt_safety_margin_px": 20,
+      "native_resolution_preserved": true,
+      "flagged_crop_count": 6,
+      "eyeball_contact_sheet_png": "/kaggle/working/solar_inspect/reports/audit_1d_nogt_crops_flagged.png",
+      "label_caveat": "Labeled 'no-GT val crops' (not guaranteed healthy); upper bound on false alarms."
+    },
+    "val_canonical_grayscale": {
+      "n_images": 342,
+      "detections_ge_conf_action": 1132,
+      "detections_per_image_ge_conf_action": 3.3099,
+      "detections_in_uncertain_band": 471,
+      "detections_per_image_uncertain_band": 1.3772,
+      "conf_hist_bins": [
+        "0.05-0.15",
+        "0.15-0.25",
+        "0.25-0.35",
+        "0.35-0.50",
+        "0.50-0.70",
+        "0.70-1.00"
+      ],
+      "conf_hist_counts": [
+        747,
+        244,
+        147,
+        196,
+        272,
+        517
+      ]
+    },
+    "val_recolorized_inferno": {
+      "n_images": 342,
+      "detections_ge_conf_action": 1135,
+      "detections_per_image_ge_conf_action": 3.3187,
+      "detections_in_uncertain_band": 518,
+      "detections_per_image_uncertain_band": 1.5146,
+      "conf_hist_bins": [
+        "0.05-0.15",
+        "0.15-0.25",
+        "0.25-0.35",
+        "0.35-0.50",
+        "0.50-0.70",
+        "0.70-1.00"
+      ],
+      "conf_hist_counts": [
+        776,
+        253,
+        153,
+        198,
+        281,
+        503
+      ]
+    },
+    "val_recolorized_turbo": {
+      "n_images": 342,
+      "detections_ge_conf_action": 1120,
+      "detections_per_image_ge_conf_action": 3.2749,
+      "detections_in_uncertain_band": 503,
+      "detections_per_image_uncertain_band": 1.4708,
+      "conf_hist_bins": [
+        "0.05-0.15",
+        "0.15-0.25",
+        "0.25-0.35",
+        "0.35-0.50",
+        "0.50-0.70",
+        "0.70-1.00"
+      ],
+      "conf_hist_counts": [
+        796,
+        260,
+        194,
+        230,
+        273,
+        423
+      ]
+    },
+    "rgb_images_check": {
+      "n_images": 30,
+      "detections_ge_conf_action": 12,
+      "detections_per_image_ge_conf_action": 0.4,
+      "detections_in_uncertain_band": 27,
+      "detections_per_image_uncertain_band": 0.9,
+      "conf_hist_bins": [
+        "0.05-0.15",
+        "0.15-0.25",
+        "0.25-0.35",
+        "0.35-0.50",
+        "0.50-0.70",
+        "0.70-1.00"
+      ],
+      "conf_hist_counts": [
+        59,
+        12,
+        7,
+        3,
+        0,
+        2
+      ]
+    },
+    "confidence_histogram_png": "/kaggle/working/solar_inspect/reports/audit_1d_confidence_histograms.png"
+  },
+  "task_1e_scale_proxy": {
+    "proxy_disclaimer": "Scale factors are a pixel-size proxy for altitude, NOT a measurement of altitude (dataset has no altitude metadata).",
+    "results": [
+      {
+        "scale_factor": 0.5,
+        "mAP50_95": 0.43,
+        "mAP50": 0.6118,
+        "micro_P": 0.6228,
+        "micro_R": 0.6604,
+        "median_gt_min_side_px": 13.0,
+        "p10_gt_min_side_px": 9.0
+      },
+      {
+        "scale_factor": 0.7,
+        "mAP50_95": 0.496,
+        "mAP50": 0.6644,
+        "micro_P": 0.6473,
+        "micro_R": 0.7178,
+        "median_gt_min_side_px": 18.2,
+        "p10_gt_min_side_px": 12.6
+      },
+      {
+        "scale_factor": 1.0,
+        "mAP50_95": 0.4987,
+        "mAP50": 0.6588,
+        "micro_P": 0.6405,
+        "micro_R": 0.7178,
+        "median_gt_min_side_px": 26.0,
+        "p10_gt_min_side_px": 18.0
+      },
+      {
+        "scale_factor": 1.3,
+        "mAP50_95": 0.4812,
+        "mAP50": 0.6513,
+        "micro_P": 0.6336,
+        "micro_R": 0.7208,
+        "median_gt_min_side_px": 35.75,
+        "p10_gt_min_side_px": 23.4
+      }
+    ],
+    "degradation_ge_0.05_mAP50_95_at_scales": [
+      0.5
+    ],
+    "plot_png": "/kaggle/working/solar_inspect/reports/audit_1e_scale_proxy_val.png"
+  }
+}

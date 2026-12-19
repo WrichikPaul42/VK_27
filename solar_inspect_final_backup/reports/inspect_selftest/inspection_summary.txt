@@ -1,0 +1,16 @@
+=== THERMAL SOLAR INSPECTION REPORT ===
+Policy: Suggested triage for human review (operator policy)
+Claim Boundary: Validated on public thermal data with leak-free splits; Skydroid C13 and cross-site validation are pending.
+Image: /kaggle/working/solar_inspect/dataset_clean/val/images/test_07330.jpg (640x640)
+Altitude: 18.0 m AGL | C13 GSD: 2.374 cm/px (C13 spec, dataset GSD unknown)
+Expected target sizes: single cell ~6.32 px | module ~95.63x47.61 px
+Inference mode: sahi_sliced | Heuristic SAHI trigger: expected single-cell size (6.32 px at 18.0 m AGL) < threshold (8.00 px); module footprint ~95.6x47.6 px. (C13 spec, dataset GSD unknown.)
+Thresholds (cli_override): conf_action=0.35, conf_uncertain=0.12
+RGB Cross-Check: label=Dusty (conf=0.78) | Track B RGB classifier trained on close-up photos; unvalidated at 18 m drone GSD.
+Findings: 1 actionable, 1 uncertain
+--------------------------------------------------------------------
+[DET_001] SingleHotSpot | conf=0.840 | status=Detected (human review required) | priority=Medium | box=[120, 140, 175, 195]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+  RGB Cross-Check Note: possible soiling: clean, then re-survey to confirm (do not auto-downgrade thermal alert; RGB classifier is trained on close-up photos and unvalidated at drone GSD).
+[DET_002] SingleDiode | conf=0.180 | status=Uncertain, re-survey or review manually | priority=Review | box=[300, 220, 340, 260]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.

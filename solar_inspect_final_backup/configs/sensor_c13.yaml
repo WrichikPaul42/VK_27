@@ -1,0 +1,45 @@
+sensor_name: Skydroid C13
+calibration_status: uncalibrated_spec_only_confirm_by_lab_calibration
+thermal:
+  width_px: 640
+  height_px: 512
+  pixel_pitch_m: 1.2e-05
+  focal_length_m: 0.0091
+  fx_px: 758.3333
+  fy_px: 758.3333
+  cx_px: 320.0
+  cy_px: 256.0
+  hfov_deg_pinhole_approx: 45.76
+  vfov_deg_pinhole_approx: 37.31
+  bit_depth: 8
+  radiometric: false
+  output_description: 8-bit White-Hot grayscale with auto-gain (AGC) and H.265 compression;
+    no absolute temperatures.
+rgb:
+  width_px: 1280
+  height_px: 720
+  calibration_status: spec_only
+flight_envelope:
+  min_agl_m: 12.0
+  max_agl_m: 26.0
+  nominal_agl_m: 18.0
+pv_target_geometry:
+  single_cell_m: 0.15
+  module_length_m: 2.27
+  module_width_m: 1.13
+sahi_heuristic:
+  is_heuristic: true
+  gsd_basis: C13 spec, dataset GSD unknown
+  min_cell_px_before_sahi: 8.0
+  threshold_source: initial_spec_default_to_be_updated_from_task_1e_val_scale_proxy
+  sahi_model_type: ultralytics
+  slice_height: 320
+  slice_width: 320
+  overlap_height_ratio: 0.25
+  overlap_width_ratio: 0.25
+georef_defaults:
+  cluster_radius_m: 1.0
+  min_confirm_frames: 2
+  min_confirm_span_s: 1.0
+  max_off_nadir_deg: 15.0
+  default_position_uncertainty_m: 1.5

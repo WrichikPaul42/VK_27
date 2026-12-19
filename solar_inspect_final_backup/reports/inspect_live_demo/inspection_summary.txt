@@ -1,0 +1,57 @@
+=== THERMAL SOLAR INSPECTION REPORT ===
+Policy: Suggested triage for human review (operator policy)
+Claim Boundary: Validated on public thermal data with leak-free splits; Skydroid C13 and cross-site validation are pending.
+Image: /kaggle/working/solar_inspect/dataset_clean/val/images/test_07330.jpg (640x640)
+Altitude: 18.0 m AGL | C13 GSD: 2.374 cm/px (C13 spec, dataset GSD unknown)
+Expected target sizes: single cell ~6.32 px | module ~95.63x47.61 px
+Inference mode: sahi_sliced | Heuristic SAHI trigger: expected single-cell size (6.32 px at 18.0 m AGL) < threshold (8.00 px); module footprint ~95.6x47.6 px. (C13 spec, dataset GSD unknown.)
+Thresholds (/kaggle/working/solar_inspect/reports/val_thresholds.json): conf_action=0.33, conf_uncertain=0.05
+RGB Cross-Check: label=Dusty (conf=0.9871) | Track B RGB classifier trained on close-up photos; unvalidated at 18 m drone GSD.
+Findings: 6 actionable, 16 uncertain
+--------------------------------------------------------------------
+[DET_001] SingleDiode | conf=0.925 | status=Detected (human review required) | priority=Medium | box=[449.39, 135.0, 575.26, 181.34]
+  Action: Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.
+[DET_002] SingleDiode | conf=0.914 | status=Detected (human review required) | priority=Medium | box=[48.95, 137.03, 170.72, 181.28]
+  Action: Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.
+[DET_003] MultiDiode | conf=0.822 | status=Detected (human review required) | priority=High | box=[312.41, 136.47, 443.4, 183.68]
+  Action: Suggested triage for human review (operator policy): Prioritize technician ground inspection of junction box and substring electrical health to evaluate service or warranty options.
+[DET_004] MultiHotSpot | conf=0.627 | status=Detected (human review required) | priority=High | box=[45.77, 137.16, 173.1, 182.51]
+  Action: Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.
+  RGB Cross-Check Note: possible soiling: clean, then re-survey to confirm (do not auto-downgrade thermal alert; RGB classifier is trained on close-up photos and unvalidated at drone GSD).
+[DET_005] SingleByPassed | conf=0.577 | status=Detected (human review required) | priority=Medium | box=[310.95, 280.23, 437.69, 325.11]
+  Action: Suggested triage for human review (operator policy): Check for linear shading across the affected substring; if unshaded, schedule technician electrical check of the bypass diode and substring.
+[DET_006] SingleByPassed | conf=0.402 | status=Detected (human review required) | priority=Medium | box=[177.75, 586.97, 301.56, 629.88]
+  Action: Suggested triage for human review (operator policy): Check for linear shading across the affected substring; if unshaded, schedule technician electrical check of the bypass diode and substring.
+[DET_007] SingleByPassed | conf=0.295 | status=Uncertain, re-survey or review manually | priority=Review | box=[43.06, 587.08, 172.79, 630.48]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_008] SingleByPassed | conf=0.263 | status=Uncertain, re-survey or review manually | priority=Review | box=[580.65, 278.26, 640.0, 324.81]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_009] SingleByPassed | conf=0.238 | status=Uncertain, re-survey or review manually | priority=Review | box=[582.52, 539.16, 640.0, 559.72]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_010] SingleDiode | conf=0.190 | status=Uncertain, re-survey or review manually | priority=Review | box=[309.85, 136.43, 445.65, 184.33]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_011] SingleDiode | conf=0.168 | status=Uncertain, re-survey or review manually | priority=Review | box=[240.45, 280.92, 304.61, 324.72]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_012] SingleByPassed | conf=0.164 | status=Uncertain, re-survey or review manually | priority=Review | box=[447.69, 538.78, 573.83, 560.0]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_013] SingleByPassed | conf=0.158 | status=Uncertain, re-survey or review manually | priority=Review | box=[447.27, 587.01, 576.8, 630.39]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_014] SingleByPassed | conf=0.126 | status=Uncertain, re-survey or review manually | priority=Review | box=[176.75, 538.66, 294.7, 560.0]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_015] SingleByPassed | conf=0.104 | status=Uncertain, re-survey or review manually | priority=Review | box=[42.97, 538.7, 169.53, 560.0]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_016] SingleByPassed | conf=0.103 | status=Uncertain, re-survey or review manually | priority=Review | box=[178.47, 281.44, 304.48, 320.0]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_017] MultiDiode | conf=0.096 | status=Uncertain, re-survey or review manually | priority=Review | box=[312.87, 160.56, 441.42, 184.3]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_018] SingleByPassed | conf=0.086 | status=Uncertain, re-survey or review manually | priority=Review | box=[446.69, 489.57, 577.27, 535.26]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_019] SingleHotSpot | conf=0.069 | status=Uncertain, re-survey or review manually | priority=Review | box=[52.47, 0.02, 181.83, 26.73]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+  RGB Cross-Check Note: possible soiling: clean, then re-survey to confirm (do not auto-downgrade thermal alert; RGB classifier is trained on close-up photos and unvalidated at drone GSD).
+[DET_020] SingleByPassed | conf=0.068 | status=Uncertain, re-survey or review manually | priority=Review | box=[309.81, 586.5, 436.03, 630.44]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_021] SingleByPassed | conf=0.065 | status=Uncertain, re-survey or review manually | priority=Review | box=[444.71, 440.9, 580.31, 487.57]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_022] SingleByPassed | conf=0.059 | status=Uncertain, re-survey or review manually | priority=Review | box=[581.47, 587.4, 639.99, 630.46]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.

@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-19T18:56:30.284202+00:00",
+  "policy_banner": "Suggested triage for human review (operator policy)",
+  "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 and cross-site validation are pending.",
+  "gsd_basis": "C13 spec, dataset GSD unknown",
+  "image_path": "/kaggle/working/solar_inspect/dataset_clean/val/images/test_07330.jpg",
+  "image_width_px": 640,
+  "image_height_px": 640,
+  "weights": "mock_self_test",
+  "conf_action": 0.35,
+  "conf_uncertain": 0.12,
+  "threshold_source": "cli_override",
+  "gsd_and_sahi": {
+    "altitude_m": 18.0,
+    "gsd_m_per_px": 0.023736,
+    "gsd_cm_per_px": 2.374,
+    "gsd_basis": "C13 spec, dataset GSD unknown",
+    "expected_single_cell_px": 6.32,
+    "expected_module_length_px": 95.63,
+    "expected_module_width_px": 47.61,
+    "sahi_min_cell_px_threshold": 8.0,
+    "sahi_threshold_is_heuristic": true,
+    "sahi_threshold_source": "initial_spec_default_to_be_updated_from_task_1e_val_scale_proxy",
+    "use_sahi": true,
+    "inference_mode": "sahi_sliced",
+    "sahi_model_type": "ultralytics",
+    "slice_height": 320,
+    "slice_width": 320,
+    "overlap_height_ratio": 0.25,
+    "overlap_width_ratio": 0.25,
+    "decision_reason": "Heuristic SAHI trigger: expected single-cell size (6.32 px at 18.0 m AGL) < threshold (8.00 px); module footprint ~95.6x47.6 px. (C13 spec, dataset GSD unknown.)"
+  },
+  "rgb_crosscheck": {
+    "predicted_label": "Dusty",
+    "confidence": 0.78,
+    "rgb_image": "mock_rgb_selftest.jpg",
+    "caveat": "Track B RGB classifier trained on close-up photos; unvalidated at 18 m drone GSD."
+  },
+  "summary_counts": {
+    "total": 2,
+    "actionable": 1,
+    "uncertain": 1
+  },
+  "findings": [
+    {
+      "detection_id": "DET_001",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.84,
+      "bbox_xyxy": [
+        120,
+        140,
+        175,
+        195
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": "possible soiling: clean, then re-survey to confirm (do not auto-downgrade thermal alert; RGB classifier is trained on close-up photos and unvalidated at drone GSD)."
+    },
+    {
+      "detection_id": "DET_002",
+      "class_name": "SingleDiode",
+      "confidence": 0.18,
+      "bbox_xyxy": [
+        300,
+        220,
+        340,
+        260
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Localized thermal pattern near junction box or single bypass-diode region.",
+      "field_checks": [
+        "Inspect junction box enclosure and DC connectors for heat marks or loose seating.",
+        "Run electrical diagnostics on the affected substring and bypass diode."
+      ],
+      "rgb_crosscheck_note": null
+    }
+  ],
+  "artifacts": {
+    "annotated_image": "/kaggle/working/solar_inspect/reports/inspect_selftest/annotated.jpg",
+    "report_json": "/kaggle/working/solar_inspect/reports/inspect_selftest/inspection_report.json",
+    "summary_txt": "/kaggle/working/solar_inspect/reports/inspect_selftest/inspection_summary.txt"
+  }
+}

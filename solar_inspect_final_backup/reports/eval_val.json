@@ -1,0 +1,410 @@
+{
+  "timestamp_utc": "2026-12-19T22:20:04.428904+00:00",
+  "split": "val",
+  "weights": "/kaggle/working/solar_inspect/runs/p4_palette_robust_yolo11s_s42/weights/best.pt",
+  "imgsz": 640,
+  "conf_action": 0.33,
+  "conf_uncertain": 0.05,
+  "n_images": 342,
+  "n_bootstrap_resamples": 1000,
+  "bootstrap_unit": "images (not boxes)",
+  "bootstrap_seed": 42,
+  "frozen_test_sha256": null,
+  "overall": {
+    "mAP50": {
+      "point": 0.6588,
+      "ci95": [
+        0.5981,
+        0.7335
+      ]
+    },
+    "mAP50_95": {
+      "point": 0.4987,
+      "ci95": [
+        0.4452,
+        0.5667
+      ]
+    },
+    "macro_P": {
+      "point": 0.6578,
+      "ci95": [
+        0.5929,
+        0.7328
+      ]
+    },
+    "macro_R": {
+      "point": 0.6222,
+      "ci95": [
+        0.5571,
+        0.6964
+      ]
+    },
+    "macro_F1": {
+      "point": 0.6261,
+      "ci95": [
+        0.5637,
+        0.6901
+      ]
+    },
+    "micro_P": {
+      "point": 0.6865,
+      "ci95": [
+        0.6498,
+        0.721
+      ]
+    },
+    "micro_R": {
+      "point": 0.6851,
+      "ci95": [
+        0.6262,
+        0.7456
+      ]
+    },
+    "micro_F1": {
+      "point": 0.6858,
+      "ci95": [
+        0.6432,
+        0.7245
+      ]
+    }
+  },
+  "per_class": {
+    "MultiByPassed": {
+      "class_id": 0,
+      "gt_instances": 26,
+      "pred_instances_at_conf_action": 23,
+      "tp50_at_conf_action": 19,
+      "precision": 0.8261,
+      "recall": 0.7308,
+      "AP50": 0.805,
+      "AP50_95": 0.608,
+      "rare_class_warning": false,
+      "AP50_ci95": [
+        0.6611,
+        0.9248
+      ],
+      "AP50_95_ci95": [
+        0.4537,
+        0.7515
+      ],
+      "P_ci95": [
+        0.6664,
+        0.9667
+      ],
+      "R_ci95": [
+        0.5263,
+        0.9
+      ],
+      "valid_bootstrap_draws": 1000
+    },
+    "MultiDiode": {
+      "class_id": 1,
+      "gt_instances": 76,
+      "pred_instances_at_conf_action": 36,
+      "tp50_at_conf_action": 28,
+      "precision": 0.7778,
+      "recall": 0.3684,
+      "AP50": 0.496,
+      "AP50_95": 0.4063,
+      "rare_class_warning": false,
+      "AP50_ci95": [
+        0.3019,
+        0.7401
+      ],
+      "AP50_95_ci95": [
+        0.2414,
+        0.6184
+      ],
+      "P_ci95": [
+        0.5833,
+        0.919
+      ],
+      "R_ci95": [
+        0.1772,
+        0.6442
+      ],
+      "valid_bootstrap_draws": 1000
+    },
+    "MultiHotSpot": {
+      "class_id": 2,
+      "gt_instances": 240,
+      "pred_instances_at_conf_action": 233,
+      "tp50_at_conf_action": 146,
+      "precision": 0.6266,
+      "recall": 0.6083,
+      "AP50": 0.6362,
+      "AP50_95": 0.4854,
+      "rare_class_warning": false,
+      "AP50_ci95": [
+        0.5636,
+        0.7109
+      ],
+      "AP50_95_ci95": [
+        0.4267,
+        0.5476
+      ],
+      "P_ci95": [
+        0.5572,
+        0.6897
+      ],
+      "R_ci95": [
+        0.5207,
+        0.6976
+      ],
+      "valid_bootstrap_draws": 1000
+    },
+    "SingleByPassed": {
+      "class_id": 3,
+      "gt_instances": 174,
+      "pred_instances_at_conf_action": 165,
+      "tp50_at_conf_action": 143,
+      "precision": 0.8667,
+      "recall": 0.8218,
+      "AP50": 0.8816,
+      "AP50_95": 0.6645,
+      "rare_class_warning": false,
+      "AP50_ci95": [
+        0.8251,
+        0.9394
+      ],
+      "AP50_95_ci95": [
+        0.6009,
+        0.7259
+      ],
+      "P_ci95": [
+        0.8031,
+        0.9242
+      ],
+      "R_ci95": [
+        0.7344,
+        0.8983
+      ],
+      "valid_bootstrap_draws": 1000
+    },
+    "SingleDiode": {
+      "class_id": 4,
+      "gt_instances": 79,
+      "pred_instances_at_conf_action": 105,
+      "tp50_at_conf_action": 47,
+      "precision": 0.4476,
+      "recall": 0.5949,
+      "AP50": 0.5678,
+      "AP50_95": 0.4457,
+      "rare_class_warning": false,
+      "AP50_ci95": [
+        0.3993,
+        0.722
+      ],
+      "AP50_95_ci95": [
+        0.3143,
+        0.5678
+      ],
+      "P_ci95": [
+        0.2949,
+        0.6049
+      ],
+      "R_ci95": [
+        0.4091,
+        0.7453
+      ],
+      "valid_bootstrap_draws": 1000
+    },
+    "SingleHotSpot": {
+      "class_id": 5,
+      "gt_instances": 335,
+      "pred_instances_at_conf_action": 345,
+      "tp50_at_conf_action": 248,
+      "precision": 0.7188,
+      "recall": 0.7403,
+      "AP50": 0.7913,
+      "AP50_95": 0.5844,
+      "rare_class_warning": false,
+      "AP50_ci95": [
+        0.7206,
+        0.849
+      ],
+      "AP50_95_ci95": [
+        0.503,
+        0.6538
+      ],
+      "P_ci95": [
+        0.656,
+        0.7751
+      ],
+      "R_ci95": [
+        0.6296,
+        0.8281
+      ],
+      "valid_bootstrap_draws": 1000
+    },
+    "StringOpenCircuit": {
+      "class_id": 6,
+      "gt_instances": 69,
+      "pred_instances_at_conf_action": 93,
+      "tp50_at_conf_action": 58,
+      "precision": 0.6237,
+      "recall": 0.8406,
+      "AP50": 0.7792,
+      "AP50_95": 0.5604,
+      "rare_class_warning": false,
+      "AP50_ci95": [
+        0.6848,
+        0.8761
+      ],
+      "AP50_95_ci95": [
+        0.4765,
+        0.6473
+      ],
+      "P_ci95": [
+        0.5243,
+        0.7581
+      ],
+      "R_ci95": [
+        0.7143,
+        0.94
+      ],
+      "valid_bootstrap_draws": 1000
+    },
+    "StringReversedPolarity": {
+      "class_id": 7,
+      "gt_instances": 11,
+      "pred_instances_at_conf_action": 8,
+      "tp50_at_conf_action": 3,
+      "precision": 0.375,
+      "recall": 0.2727,
+      "AP50": 0.3135,
+      "AP50_95": 0.2348,
+      "rare_class_warning": true,
+      "AP50_ci95": [
+        0.0352,
+        0.6574
+      ],
+      "AP50_95_ci95": [
+        0.023,
+        0.5007
+      ],
+      "P_ci95": [
+        0.0,
+        0.8333
+      ],
+      "R_ci95": [
+        0.0,
+        0.625
+      ],
+      "valid_bootstrap_draws": 1000
+    }
+  },
+  "confusion_matrix_labels": [
+    "MultiByPassed",
+    "MultiDiode",
+    "MultiHotSpot",
+    "SingleByPassed",
+    "SingleDiode",
+    "SingleHotSpot",
+    "StringOpenCircuit",
+    "StringReversedPolarity",
+    "Background"
+  ],
+  "confusion_matrix": [
+    [
+      19,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      6
+    ],
+    [
+      0,
+      25,
+      7,
+      0,
+      8,
+      0,
+      0,
+      0,
+      36
+    ],
+    [
+      0,
+      3,
+      138,
+      1,
+      14,
+      21,
+      0,
+      0,
+      63
+    ],
+    [
+      0,
+      0,
+      2,
+      143,
+      0,
+      0,
+      0,
+      0,
+      29
+    ],
+    [
+      0,
+      0,
+      11,
+      2,
+      43,
+      0,
+      0,
+      0,
+      23
+    ],
+    [
+      0,
+      0,
+      8,
+      1,
+      1,
+      247,
+      0,
+      0,
+      78
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      58,
+      0,
+      10
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      7
+    ],
+    [
+      4,
+      8,
+      66,
+      17,
+      39,
+      77,
+      34,
+      5,
+      0
+    ]
+  ],
+  "confusion_matrix_png": "/kaggle/working/solar_inspect/reports/confusion_matrix_val.png"
+}

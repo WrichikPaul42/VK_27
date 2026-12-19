@@ -1,0 +1,149 @@
+{
+  "seed": 42,
+  "original_counts": {
+    "total_images": 7339,
+    "rf_pattern_matched": 7339,
+    "md5_dup_clusters": 0,
+    "md5_cross_split": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0,
+      "any_cross_split_clusters": 0,
+      "images_in_cross_split_clusters": 0
+    },
+    "rf_multi_clusters": 2094,
+    "rf_cross_split": {
+      "train_val": 47,
+      "train_test": 5,
+      "val_test": 1,
+      "any_cross_split_clusters": 53,
+      "images_in_cross_split_clusters": 235
+    },
+    "additional_visual_merges": 30,
+    "combined_cross_split_leakage": {
+      "train_val": 54,
+      "train_test": 5,
+      "val_test": 1,
+      "any_cross_split_clusters": 60,
+      "images_in_cross_split_clusters": 272
+    }
+  },
+  "clean_dataset": {
+    "data_yaml": "/kaggle/working/solar_inspect/dataset_clean/data.yaml",
+    "kept_images": 2401,
+    "removed_duplicates_or_augmented": 4938,
+    "scene_groups": 2395,
+    "polygons_converted_to_bbox": 33,
+    "split_image_counts": {
+      "train": 1717,
+      "val": 342,
+      "test": 342
+    },
+    "split_group_counts": {
+      "train": 1711,
+      "val": 342,
+      "test": 342
+    },
+    "zero_group_overlap_verified": true,
+    "frozen_test_csv": "/kaggle/working/solar_inspect/splits/frozen_test.csv",
+    "frozen_test_sha256": "21fe19fd79f37951e1ab08eac78552f545deff6323bf41e3977badadbf8885ad",
+    "per_class": {
+      "MultiByPassed": {
+        "class_id": 0,
+        "train_instances": 94,
+        "train_images": 79,
+        "val_instances": 26,
+        "val_images": 21,
+        "test_instances": 20,
+        "test_images": 20,
+        "total_instances": 140,
+        "total_images": 120,
+        "rare_in_test": false
+      },
+      "MultiDiode": {
+        "class_id": 1,
+        "train_instances": 232,
+        "train_images": 130,
+        "val_instances": 76,
+        "val_images": 30,
+        "test_instances": 58,
+        "test_images": 28,
+        "total_instances": 366,
+        "total_images": 188,
+        "rare_in_test": false
+      },
+      "MultiHotSpot": {
+        "class_id": 2,
+        "train_instances": 1240,
+        "train_images": 718,
+        "val_instances": 240,
+        "val_images": 133,
+        "test_instances": 227,
+        "test_images": 137,
+        "total_instances": 1707,
+        "total_images": 988,
+        "rare_in_test": false
+      },
+      "SingleByPassed": {
+        "class_id": 3,
+        "train_instances": 824,
+        "train_images": 467,
+        "val_instances": 174,
+        "val_images": 97,
+        "test_instances": 160,
+        "test_images": 100,
+        "total_instances": 1158,
+        "total_images": 664,
+        "rare_in_test": false
+      },
+      "SingleDiode": {
+        "class_id": 4,
+        "train_instances": 500,
+        "train_images": 279,
+        "val_instances": 79,
+        "val_images": 42,
+        "test_instances": 95,
+        "test_images": 60,
+        "total_instances": 674,
+        "total_images": 381,
+        "rare_in_test": false
+      },
+      "SingleHotSpot": {
+        "class_id": 5,
+        "train_instances": 1889,
+        "train_images": 615,
+        "val_instances": 335,
+        "val_images": 120,
+        "test_instances": 421,
+        "test_images": 128,
+        "total_instances": 2645,
+        "total_images": 863,
+        "rare_in_test": false
+      },
+      "StringOpenCircuit": {
+        "class_id": 6,
+        "train_instances": 333,
+        "train_images": 150,
+        "val_instances": 69,
+        "val_images": 36,
+        "test_instances": 42,
+        "test_images": 31,
+        "total_instances": 444,
+        "total_images": 217,
+        "rare_in_test": false
+      },
+      "StringReversedPolarity": {
+        "class_id": 7,
+        "train_instances": 35,
+        "train_images": 31,
+        "val_instances": 11,
+        "val_images": 9,
+        "test_instances": 3,
+        "test_images": 3,
+        "total_instances": 49,
+        "total_images": 43,
+        "rare_in_test": true
+      }
+    }
+  }
+}

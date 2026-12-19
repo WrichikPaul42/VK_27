@@ -1,0 +1,104 @@
+schema_version: '1.0'
+policy_banner: Suggested triage for human review (operator policy)
+claim_boundary: Non-radiometric visual thermal pattern triage only. Does not measure absolute temperature
+  or energy yield; requires human technician verification.
+allowed_priorities:
+- Review
+- Low
+- Medium
+- High
+fallback_policy: fail_loudly_no_silent_keyword_fallback
+uncertain_detection_policy:
+  priority: Review
+  status_label: Uncertain, re-survey or review manually
+  suggested_action: 'Suggested triage for human review (operator policy): Low-confidence thermal pattern;
+    review raw frame and schedule a closer re-survey before dispatching maintenance.'
+rgb_soiling_crosscheck_policy:
+  trigger_thermal_classes:
+  - SingleHotSpot
+  - MultiHotSpot
+  trigger_rgb_labels:
+  - Dusty
+  - Bird-drop
+  - Snow-Covered
+  cross_check_note: 'possible soiling: clean, then re-survey to confirm (do not auto-downgrade thermal
+    alert; RGB classifier is trained on close-up photos and unvalidated at drone GSD).'
+classes:
+  SingleHotSpot:
+    priority: Medium
+    pattern_note: Localized warm anomaly consistent with a single cell or localized shading/soiling.
+    suggested_action: 'Suggested triage for human review (operator policy): Check for local shading, bird
+      droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal
+      inspection.'
+    field_checks:
+    - Inspect panel surface for soiling, debris, or nearby shading obstructions.
+    - Verify with handheld thermal camera and check for physical cell cracking or discoloration.
+    rgb_soiling_crosscheck_applicable: true
+  MultiHotSpot:
+    priority: High
+    pattern_note: Multiple localized warm anomalies across a module or adjacent cells.
+    suggested_action: 'Suggested triage for human review (operator policy): Prioritize ground inspection
+      to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician
+      service evaluation.'
+    field_checks:
+    - Inspect surface for heavy soiling, vegetation shading, or physical damage.
+    - Perform handheld thermal verification and IV-curve or electrical continuity checks.
+    rgb_soiling_crosscheck_applicable: true
+  SingleDiode:
+    priority: Medium
+    pattern_note: Localized thermal pattern near junction box or single bypass-diode region.
+    suggested_action: 'Suggested triage for human review (operator policy): Schedule ground inspection
+      of the module junction box, connectors, and bypass diode behavior.'
+    field_checks:
+    - Inspect junction box enclosure and DC connectors for heat marks or loose seating.
+    - Run electrical diagnostics on the affected substring and bypass diode.
+    rgb_soiling_crosscheck_applicable: false
+  MultiDiode:
+    priority: High
+    pattern_note: Thermal pattern spanning multiple diode/substring regions on a module.
+    suggested_action: 'Suggested triage for human review (operator policy): Prioritize technician ground
+      inspection of junction box and substring electrical health to evaluate service or warranty options.'
+    field_checks:
+    - Verify junction box integrity and check for wiring or connector faults.
+    - Perform IV-curve trace and open-circuit voltage check on the affected module.
+    rgb_soiling_crosscheck_applicable: false
+  SingleByPassed:
+    priority: Medium
+    pattern_note: Uniformly warm substring band consistent with a single active bypass path.
+    suggested_action: 'Suggested triage for human review (operator policy): Check for linear shading across
+      the affected substring; if unshaded, schedule technician electrical check of the bypass diode and
+      substring.'
+    field_checks:
+    - Confirm whether a pole, rack edge, or weed is casting linear shade on the substring.
+    - Test substring voltage and bypass diode state under load.
+    rgb_soiling_crosscheck_applicable: false
+  MultiByPassed:
+    priority: High
+    pattern_note: Multiple warm substring bands consistent with multi-substring bypass activation.
+    suggested_action: 'Suggested triage for human review (operator policy): Prioritize ground inspection
+      for shading or junction-box faults and perform electrical diagnostics to determine appropriate maintenance.'
+    field_checks:
+    - Rule out row-to-row or structural shading across the module.
+    - Perform electrical testing on the module and adjacent string connections.
+    rgb_soiling_crosscheck_applicable: false
+  StringOpenCircuit:
+    priority: High
+    pattern_note: Extended warm module row pattern consistent with an unloaded or disconnected string.
+    suggested_action: 'Suggested triage for human review (operator policy): Inspect string combiner fuses,
+      DC disconnects, home-run cabling, and inverter string telemetry before physical panel work.'
+    field_checks:
+    - Check inverter monitoring for zero current on the corresponding MPPT/string input.
+    - Inspect combiner box fuses, breakers, and MC4 connectors along the string.
+    rgb_soiling_crosscheck_applicable: false
+  StringReversedPolarity:
+    priority: Review
+    pattern_note: 'String-level thermal pattern labeled StringReversedPolarity in public dataset (rare
+      class: very few benchmark samples; treat detector output with extra caution).'
+    suggested_action: 'Suggested triage for human review (operator policy): Manual review required first
+      due to rare-class model uncertainty; if visual pattern is credible, have a qualified electrician
+      verify string polarity and combiner wiring.'
+    field_checks:
+    - Review raw thermal frame and adjacent frames before dispatching.
+    - Verify string polarity and combiner terminations using calibrated electrical instruments.
+    rgb_soiling_crosscheck_applicable: false
+    rare_class_caution: true
