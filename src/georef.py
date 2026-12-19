@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SENSOR_YAML = ROOT / "configs" / "sensor_c13.yaml"
 DEFAULT_REMEDIATION_YAML = ROOT / "configs" / "remediation.yaml"
 

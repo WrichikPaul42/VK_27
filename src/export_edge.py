@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 REPORTS_DIR = ROOT / "reports"
 VAL_IMG_DIR = ROOT / "dataset_clean" / "val" / "images"
 

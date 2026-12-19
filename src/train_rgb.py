@@ -29,7 +29,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 SPLITS_DIR = ROOT / "splits"
 RUNS_DIR = ROOT / "runs" / "track_b_rgb_mobilenetv3"
 REPORTS_DIR = ROOT / "reports"

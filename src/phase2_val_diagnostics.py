@@ -25,7 +25,7 @@ from sahi.auto_model import AutoDetectionModel
 from sahi.predict import get_sliced_prediction
 from ultralytics import YOLO
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 DATA_YAML = ROOT / "dataset_clean" / "data.yaml"
 VAL_IMG_DIR = ROOT / "dataset_clean" / "val" / "images"
 VAL_LBL_DIR = ROOT / "dataset_clean" / "val" / "labels"

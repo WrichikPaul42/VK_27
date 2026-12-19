@@ -41,7 +41,7 @@ if REQUIRED_SAHI_MODEL_TYPE not in MODEL_TYPE_TO_MODEL_CLASS_NAME:
         f"Registered types: {sorted(MODEL_TYPE_TO_MODEL_CLASS_NAME.keys())}"
     )
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SENSOR_YAML = ROOT / "configs" / "sensor_c13.yaml"
 DEFAULT_REMEDIATION_YAML = ROOT / "configs" / "remediation.yaml"
 DEFAULT_VAL_THRESH_JSON = ROOT / "reports" / "val_thresholds.json"

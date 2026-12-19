@@ -16,7 +16,7 @@ import ultralytics
 from ultralytics import YOLO
 from ultralytics.cfg import DEFAULT_CFG_DICT
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_YAML = ROOT / "dataset_clean" / "data.yaml"
 RUNS_DIR = ROOT / "runs"
 REPORTS_DIR = ROOT / "reports"

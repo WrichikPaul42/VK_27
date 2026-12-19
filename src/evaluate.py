@@ -17,7 +17,7 @@ import ultralytics
 import yaml
 from ultralytics import YOLO
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 DATA_YAML = ROOT / "dataset_clean" / "data.yaml"
 REPORTS_DIR = ROOT / "reports"
 SPLITS_DIR = ROOT / "splits"

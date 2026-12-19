@@ -14,7 +14,7 @@ import pandas as pd
 import yaml
 from sklearn.model_selection import StratifiedGroupKFold
 
-ROOT = Path("/kaggle/working/solar_inspect")
+ROOT = Path(__file__).resolve().parent.parent
 AUDIT_JSON = ROOT / "reports" / "env_and_data_audit.json"
 REPORTS_DIR = ROOT / "reports"
 SPLITS_DIR = ROOT / "splits"
