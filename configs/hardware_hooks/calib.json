@@ -1,7 +1,43 @@
 {
   "sensor": "C13",
-  "rgb_intrinsics": null,
-  "thermal_intrinsics": null,
-  "distortion": null,
-  "rgb_thermal_extrinsics": null
+  "calibrated": false,
+  "thermal_intrinsics": {
+    "width": 640,
+    "height": 512,
+    "fx": 758.33,
+    "fy": 758.33,
+    "cx": 320.0,
+    "cy": 256.0,
+    "K": [
+      [758.33, 0.0, 320.0],
+      [0.0, 758.33, 256.0],
+      [0.0, 0.0, 1.0]
+    ],
+    "dist_coeffs": [0.0, 0.0, 0.0, 0.0, 0.0]
+  },
+  "rgb_intrinsics": {
+    "profile": "rtsp",
+    "width": 1280,
+    "height": 720,
+    "fx": 798.85,
+    "fy": 798.85,
+    "cx": 640.0,
+    "cy": 360.0,
+    "K": [
+      [798.85, 0.0, 640.0],
+      [0.0, 798.85, 360.0],
+      [0.0, 0.0, 1.0]
+    ],
+    "dist_coeffs": [0.0, 0.0, 0.0, 0.0, 0.0]
+  },
+  "homography_rgb_to_thermal": [
+    [1.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0],
+    [0.0, 0.0, 1.0]
+  ],
+  "H": [
+    [1.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0],
+    [0.0, 0.0, 1.0]
+  ]
 }

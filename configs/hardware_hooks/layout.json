@@ -1,6 +1,23 @@
 {
-  "sensor_mount": null,
-  "rgb_stream": null,
-  "thermal_stream": null,
-  "synchronization": null
+  "schema_version": "1.0",
+  "site_id": "placeholder-site",
+  "calibrated": false,
+  "panel_dimensions_m": {
+    "width": 1.134,
+    "height": 2.278
+  },
+  "arrays": [
+    {
+      "array_id": "A1",
+      "rows": 4,
+      "cols": 20,
+      "tilt_deg": 15.0,
+      "azimuth_deg": 180.0,
+      "row_col_schema": {
+        "row_index_base": 0,
+        "col_index_base": 0,
+        "panel_id_format": "{array_id}-R{row:02d}-C{col:02d}"
+      }
+    }
+  ]
 }

@@ -1,9 +1,30 @@
 sensor:
   name: C13
-  rgb_size: [1280, 720]
-  thermal_size: [640, 512]
-  pixel_pitch_um: 12
-  focal_length_mm: 9.1
+
+thermal:
+  width: 640
+  height: 512
+  pixel_pitch_um: 12.0
+  focal_mm: 9.1
+  bit_depth: 8
+  palette: white_hot
+
+rgb:
+  # Default stream profile (RTSP)
+  width: 1280
+  height: 720
+  hfov_deg: 77.4
+  profiles:
+    rtsp:
+      width: 1280
+      height: 720
+    sd_card:
+      width: 2880
+      height: 1620
+
+flight_defaults:
+  altitude_m: 18.0
+  gimbal_pitch_deg: -80.0  # 10 deg off-nadir option to reduce direct sun/drone mirror reflection
   off_nadir_range_deg: [0, 30]
 
 hardware_hooks:
