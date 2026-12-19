@@ -7,4 +7,7 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+*.pt
 *.onnx
+*.zip
+dataset_clean/
