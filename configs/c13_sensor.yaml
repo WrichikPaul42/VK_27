@@ -1,0 +1,11 @@
+sensor:
+  name: C13
+  rgb_size: [1280, 720]
+  thermal_size: [640, 512]
+  pixel_pitch_um: 12
+  focal_length_mm: 9.1
+  off_nadir_range_deg: [0, 30]
+
+hardware_hooks:
+  calibration: configs/hardware_hooks/calib.json
+  layout: configs/hardware_hooks/layout.json

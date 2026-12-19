@@ -1,0 +1,22 @@
+seed: 1337
+
+taxonomy:
+  - healthy
+  - defect
+
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  num_workers: 4
+  mixed_precision: true
+
+calibration:
+  enabled: true
+  method: temperature_scaling
+
+threshold_tuning:
+  metric: f1
+  search_range: [0.05, 0.95]
+  steps: 181

@@ -1,0 +1,7 @@
+{
+  "sensor": "C13",
+  "rgb_intrinsics": null,
+  "thermal_intrinsics": null,
+  "distortion": null,
+  "rgb_thermal_extrinsics": null
+}
