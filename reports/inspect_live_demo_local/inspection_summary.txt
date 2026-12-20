@@ -1,0 +1,46 @@
+=== THERMAL SOLAR INSPECTION REPORT ===
+Policy: Suggested triage for human review (operator policy)
+Claim Boundary: Validated on public thermal data with leak-free splits; Skydroid C13 and cross-site validation are pending.
+Image: data/demo_val.jpg (640x640)
+Altitude: 18.0 m AGL | C13 GSD: 2.374 cm/px (C13 spec, dataset GSD unknown)
+Expected target sizes: single cell ~6.32 px | module ~95.63x47.61 px
+Inference mode: sahi_sliced | Heuristic SAHI trigger: expected single-cell size (6.32 px at 18.0 m AGL) < threshold (8.00 px); module footprint ~95.6x47.6 px. (C13 spec, dataset GSD unknown.)
+Thresholds (/Users/wrichikpaul/Documents/ML_Project/VK/solarscan-ml/reports/val_thresholds.json): conf_action=0.33, conf_uncertain=0.05
+Findings: 13 actionable, 5 uncertain
+--------------------------------------------------------------------
+[DET_001] MultiHotSpot | conf=0.869 | status=Detected (human review required) | priority=High | box=[5.09, 358.84, 42.21, 454.77]
+  Action: Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.
+[DET_002] MultiHotSpot | conf=0.837 | status=Detected (human review required) | priority=High | box=[325.63, 257.37, 365.35, 354.04]
+  Action: Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.
+[DET_003] SingleHotSpot | conf=0.822 | status=Detected (human review required) | priority=Medium | box=[161.3, 358.78, 199.69, 457.66]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+[DET_004] MultiHotSpot | conf=0.786 | status=Detected (human review required) | priority=High | box=[365.7, 358.33, 405.77, 454.58]
+  Action: Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.
+[DET_005] SingleHotSpot | conf=0.767 | status=Detected (human review required) | priority=Medium | box=[6.55, 261.08, 43.26, 320.0]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+[DET_006] SingleHotSpot | conf=0.731 | status=Detected (human review required) | priority=Medium | box=[5.33, 361.26, 41.87, 453.47]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+[DET_007] MultiHotSpot | conf=0.671 | status=Detected (human review required) | priority=High | box=[244.94, 259.32, 284.23, 354.79]
+  Action: Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.
+[DET_008] MultiHotSpot | conf=0.661 | status=Detected (human review required) | priority=High | box=[326.08, 320.0, 365.56, 354.71]
+  Action: Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.
+[DET_009] SingleDiode | conf=0.642 | status=Detected (human review required) | priority=Medium | box=[244.96, 259.48, 284.21, 320.0]
+  Action: Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.
+[DET_010] SingleHotSpot | conf=0.626 | status=Detected (human review required) | priority=Medium | box=[285.29, 361.27, 324.46, 457.85]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+[DET_011] SingleHotSpot | conf=0.392 | status=Detected (human review required) | priority=Medium | box=[245.08, 258.71, 284.27, 355.92]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+[DET_012] SingleHotSpot | conf=0.391 | status=Detected (human review required) | priority=Medium | box=[285.49, 430.46, 320.0, 455.48]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+[DET_013] SingleHotSpot | conf=0.353 | status=Detected (human review required) | priority=Medium | box=[325.66, 320.0, 365.94, 354.61]
+  Action: Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.
+[DET_014] SingleHotSpot | conf=0.297 | status=Uncertain, re-survey or review manually | priority=Review | box=[245.28, 320.0, 284.02, 354.69]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_015] MultiHotSpot | conf=0.247 | status=Uncertain, re-survey or review manually | priority=Review | box=[285.17, 430.98, 320.0, 455.67]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_016] MultiHotSpot | conf=0.208 | status=Uncertain, re-survey or review manually | priority=Review | box=[245.38, 320.06, 283.44, 354.79]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_017] SingleHotSpot | conf=0.070 | status=Uncertain, re-survey or review manually | priority=Review | box=[0.07, 358.77, 4.19, 453.34]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.
+[DET_018] SingleDiode | conf=0.065 | status=Uncertain, re-survey or review manually | priority=Review | box=[244.95, 289.9, 283.66, 322.91]
+  Action: Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.

@@ -1,73 +1,111 @@
-# SolarScan ML — Thermal Solar Panel Inspection Pipeline
+# SolarScan ML (`solarscan-ml`)
 
-**Leak-free, reproducible thermal anomaly detection, georeferencing, and human-in-the-loop triage core for UAV solar farm inspection.**
+Thermal & RGB solar panel fault inspection, triage, and georeferencing pipeline targeting the **Skydroid C13** dual-sensor payload.
 
-> **Scope & Claim Boundary**  
-> Validated on **public non-radiometric thermal data only**. Skydroid C13 hardware field validation, lens/gimbal calibration, and cross-site generalization are pending (see [`C13_FIELD_PROTOCOL.md`](C13_FIELD_PROTOCOL.md) and [`LIMITATIONS.md`](LIMITATIONS.md)).  
-> - **No radiometric claims:** Outputs are relative thermal anomaly detections and suggested human-review triage actions—not calibrated temperatures (°C) or power-loss percentages.  
-> - **System boundary:** This repository delivers the verified ML, georeferencing, and triage core. Full SolarScan dashboard integration is the next milestone; any end-to-end map/UI run is a **simulated pipeline integration test**, not field validation.
+> **Claim Boundary:** Validated on public thermal data (`pkdarabi/solarpanel`, MIT license) with leak-free, group-disjoint splits (`1717 train / 342 val / 342 test`) and simulated flight integration tests. Real Skydroid C13 hardware flights and cross-site generalization are pending (see [C13_FIELD_PROTOCOL.md](C13_FIELD_PROTOCOL.md) and [LIMITATIONS.md](LIMITATIONS.md)).
 
 ---
 
-## Key Results (Locked Reports)
+## Repository Layout
 
-### 1. Held-Out Test Performance (`n = 342`, `imgsz = 640`)
-Evaluated once on the pixel-hashed, group-disjoint frozen test set (`reports/TEST_EVAL_DONE.lock`) using the shipped **`p4_palette_robust` (`yolo11s`, `seed=42`)** checkpoint.
-
-| Metric | Value | 95% Confidence Interval / Notes |
-| :--- | :---: | :--- |
-| **mAP50-95** | **0.4891** | `[0.4387, 0.5654]` (vs. 3-seed `val` mean `0.4913 ± 0.0054`) |
-| **mAP50** | **0.6952** | `[0.6212, 0.7954]` |
-| **Micro F1** | **0.6889** | Multi-class test evaluation |
-| **Class-Agnostic Detection (`IoU@0.50`)** | **F1 = 0.7597** | Precision `0.7776` / Recall `0.7427` at frozen `conf_action = 0.33` |
-| **Fault-Containing Frame Recall** | **310 / 342** | `90.64%` (`0` empty frames in test; negative-frame FA rate measured on `val` crops only) |
-
-* **Rare-class caution:** `StringReversedPolarity` has only `n = 3` instances in `test`; per-class numbers for it are anecdotal and routed to manual review.
-* **Settled design decisions:**
-  * **Resolution:** Shipped and evaluated on `test` at `imgsz = 640` only. `imgsz = 960` outperformed `640` and SAHI on the `0.5×` `val` scale proxy, but was **not** evaluated on `test`.
-  * **Model selection:** `p4_palette_robust` was added via [`PROTOCOL_ADDENDUM.md`](PROTOCOL_ADDENDUM.md) after earlier `p1–p3` `val` runs were observed (disclosed). All presets were re-screened across 3 seeds; `p4` led `p1_baseline_640` (`0.4883 ± 0.0040`) outright on 3-seed `val` mean, so no tie-break reference test run was required. `seed=42` was shipped as the best-scoring `val` seed.
-
-### 2. Simulated C13 Degradation & Palette Robustness (`val`)
-| Validation Split | `p1_baseline_640` | `p4_palette_robust` | Note |
-| :--- | :---: | :---: | :--- |
-| Clean `val` | `0.4950` | **`0.4983`** | No clean-set regression |
-| C13-Degraded `val` (AGC + H.265) | `0.4553` | **`0.4708`** | Simulated degradation only |
-| False-Color Palette `val` | `0.0004` | **`0.4724`** | Palette invariance under augmentation |
-
-### 3. Edge Export & Latency Proxy (`reports/edge_export_report.json`)
-* **Artifact:** `best.onnx` (`opset 17`, `36.18 MB`) — hosted in [GitHub Releases (`v1.0.1-public-validated`)](https://github.com/WrichikPaul42/VK_27/releases/tag/v1.0.1-public-validated).
-* **ONNX / PyTorch Parity:** `43 / 43` matched detections across `20` `val` images (`mean IoU = 1.0`, `max conf diff = 1e-6`).
-* **CPU Latency *(estimated proxy for Jetson, not measured on Jetson)*:** `130.8 ms` ONNX (`640`) vs. `150.9 ms` PyTorch (`640`), `310.3 ms` PyTorch (`960`), `770.5 ms` 6-slice SAHI.
-
-### 4. Non-Circular Localization Sensitivity (`18 m` Simulated Flight)
-Injected geometric and timing errors in `reports/sim_sensitivity/sensitivity_report.json` (`12/12` recall across all scenarios; nominal anchored geometry self-consistency `0.037 m` is **not** field accuracy):
-
-| Rank | Injected Error Scenario | Median Error (m) | Key Operational Impact |
-| :---: | :--- | :---: | :--- |
-| 1 | **Combined all errors** | **0.6197** | `P90: 1.1597 m`, `max: 1.2559 m`; `19` duplicates, `6` confirmed FAs |
-| 2 | **Gimbal pitch bias (`1.5°`)** | **0.5090** | `12` duplicate clusters across opposing passes |
-| 3 | **Timestamp offset (`150 ms`)** | **0.4467** | `8` duplicate clusters along-track |
-| 4 | Terrain slope (`5°`) + `1 m` panel | 0.1141 | Moderate nadir projection shift |
-| 5 | Altitude error (`+1.0 m`) | 0.0643 | Minor scale shift |
-| 6 | Repeated reflections + misses | 0.0328 | Minimal localization drift |
-| 7 | Nominal baseline | 0.0319 | Simulator baseline |
-| 8 | Focal (`+3%`) + distortion | 0.0263 | Negligible vs. gimbal & sync errors |
-
-*Takeaway:* Gimbal bias and video–telemetry timestamp lag dominate localization error—which is why lab sync and gimbal calibration are Gate 1 in [`C13_FIELD_PROTOCOL.md`](C13_FIELD_PROTOCOL.md). Outputs are **ground-coordinate estimates** (panel IDs require a site layout file).
+- `configs/`:
+  - `c13_sensor.yaml` — single source of truth for C13 thermal (`640x512`, `12.0 um`, `9.1 mm`, `8-bit white_hot`), RGB (`1280x720` RTSP / `2880x1620` SD, `77.4°` HFOV), and flight defaults (`18.0 m` AGL, `-80.0°` gimbal pitch).
+  - `sensor_c13.yaml` — runtime GSD / SAHI switching parameters.
+  - `remediation.yaml` — 8-class fault taxonomy, severity, and triage policy.
+  - `hardware_hooks/` — `calib.json` (intrinsics + identity homography `H`) and `layout.json` (array/row/col schema) placeholders.
+  - `base.yaml` — base training hyperparameters.
+- `src/`:
+  - `inspect_panel.py` — height-aware thermal inspection CLI (GSD switching, optional Track B RGB soiling cross-check, JSON triage output).
+  - `evaluate.py`, `audit_val_diagnostics.py`, `phase2_val_diagnostics.py` — evaluation, threshold calibration, and C13 degradation diagnostics.
+  - `train.py`, `train_p4.py`, `train_rgb.py`, `palette_augs.py` — YOLO11s (`p4_palette_robust`) and MobileNetV3-Small RGB training pipelines.
+  - `export_edge.py` — ONNX export (`opset 17`) with PyTorch-vs-ONNX parity verification and CPU latency proxy benchmarking.
+  - `georef.py`, `sim_flight_test.py`, `sim_sensitivity.py` — flat-ground pinhole georeferencing, Option B synthetic flight test, and mismatched-error sensitivity suite.
+  - `dataset.py` — `RealFlightLoader` stub for real C13 flight ingestion.
+- `splits/`: frozen split manifests (`frozen_test.csv` and `frozen_test_images.sha256`).
+- `reports/`: locked evaluation JSONs, `TEST_EVAL_DONE.lock`, confusion matrices, and simulation outputs.
+- `scripts/verify_release.py`: read-only release integrity check (hashes, locks, git hygiene, `pytest`).
+- `tests/test_pipeline.py`: unit and integration tests for geometry, triage, splits, and CLI self-test.
 
 ---
 
-## Repository Structure
+## Verified Baseline Results
 
-```text
-.
-├── configs/                 # C13 sensor geometry (sensor_c13.yaml) & triage rules (remediation.yaml)
-├── reports/                 # Locked JSON metrics, TEST_EVAL_DONE.lock, sensitivity & sim flight outputs
-├── scripts/                 # Read-only release verifier (verify_release.py)
-├── splits/                  # Frozen test split CSV & SHA-256 image manifest
-├── src/                     # Inference CLI (inspect_panel.py), georef, flight simulator, eval/export
-├── tests/                   # Portable pipeline unit & contract tests (test_pipeline.py)
-├── C13_FIELD_PROTOCOL.md    # Hardware calibration, Flight A adaptation, and held-out Flight B plan
-├── LIMITATIONS.md           # Full disclosure of dataset, simulation, RGB-head, and edge caveats
-├── PROTOCOL_ADDENDUM.md     # Pre-registered addendum documenting p4 addition and selection rules
-└── requirements.txt         # Python dependencies
+### 1. Held-Out Public Thermal Test (`n = 342`, `imgsz = 640`, `p4_palette_robust` `yolo11s` `seed=42`)
+- **Detection (`reports/eval_test.json`):** `mAP50 = 0.6952` (`95% CI [0.6212, 0.7954]`), `mAP50-95 = 0.4891` (`95% CI [0.4387, 0.5654]`).
+- **Operational (`reports/eval_test_operational.json`, frozen `val` `conf_action=0.33`, `conf_uncertain=0.05`):**
+  - Class-agnostic fault detection (`IoU@0.50`): `F1 = 0.7597` (`P = 0.7776`, `R = 0.7427`).
+  - Fault-containing frame recall: `310/342` (`90.64%`). (`0` empty frames in `test`; negative-frame false-alarm rate is measured on `val` no-GT crops only.)
+- **C13 Degradation Diagnostic on `val` (`reports/phase2_val_diagnostics.json`):**
+  - Clean `val`: `p4` `0.4983` vs. `p1` `0.4950` `mAP50-95`.
+  - Simulated C13 AGC + compression + blur: `p4` `0.4708` vs. `p1` `0.4553`.
+  - False-color palette shift: `p4` `0.4724` vs. `p1` `0.0004`.
+
+### 2. Edge Export & Auxiliary RGB Head
+- **ONNX Export (`reports/edge_export_report.json`):** `36.18 MB` (`opset 17`), `43/43` parity match (`mean_matched_iou = 1.0`, `max_abs_conf_diff = 1e-6`). CPU latency proxy: `130.8 ms` ONNX vs. `150.9 ms` PyTorch (`640`); TensorRT FP16 profiling on Jetson is pending.
+- **Track B RGB Soiling Classifier (`reports/eval_track_b_rgb.json`):** `mobilenetv3_small_100` trained on close-up ground photos (`test macro-F1 = 0.6547`, `n = 105`). Unvalidated at `18 m` drone GSD; advisory only and never downgrades thermal alerts.
+
+### 3. Simulated Flight & Localization Sensitivity (`18 m` AGL, `12` known faults)
+- **Option B (`reports/sim_flight_option_b/sim_flight_report.json`):** `12/12` recall; `1.3928 m` unanchored median error (`1.40 m` injected GNSS bias) → `0.0375 m` GCP-anchored median error (`0.00` confirmed false alarms/100 panels). *Self-consistency check; not field validation.*
+- **Mismatched-Error Sensitivity (`reports/sim_sensitivity/sensitivity_report.json`):**
+  - Dominant single errors: **gimbal pitch bias (`1.5°`)** → `0.509 m` median error, `12` duplicate clusters; **timestamp lag (`150 ms`)** → `0.447 m` median error, `8` duplicate clusters.
+  - Terrain slope (`5°`) + `1 m` panel: `0.114 m`; altitude error (`+1.0 m`): `0.064 m`; focal (`+3%`) + distortion / baseline: `0.026–0.032 m`.
+  - Combined all errors: `0.620 m` median (`p90: 1.160 m`, `max: 1.256 m`), `19` duplicate clusters, `6` confirmed false alarms.
+
+---
+
+## Running the Model
+
+### 1. Environment Setup
+From the `solarscan-ml/` directory:
+```bash
+cd solarscan-ml
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 2. Model Weights
+Trained weights are kept outside git (e.g., `../solar_inspect_weights/`):
+- `../solar_inspect_weights/best.pt` — PyTorch YOLO11s (`p4_palette_robust`, `seed=42`)
+- `../solar_inspect_weights/best.onnx` — Exported ONNX model (`opset 17`)
+
+### 3. Run Inference on a Thermal Image (`src/inspect_panel.py`)
+Run the built-in self-test (no image or weights required):
+```bash
+python -m src.inspect_panel --self-test
+```
+
+Run height-aware inspection on a single thermal frame at `18 m` AGL (use a `val` image for demos; do not re-tune or cherry-pick on `frozen_test`):
+```bash
+python -m src.inspect_panel \
+  --image <path/to/thermal_val_image.jpg> \
+  --altitude-m 18.0 \
+  --weights ../solar_inspect_weights/best.pt \
+  --conf-action 0.33 \
+  --conf-uncertain 0.05 \
+  --out-dir reports/inspect_live_demo
+```
+Optional flags:
+- `--rgb-image <path>` and `--rgb-weights <path/to/best_rgb.pt>`: run advisory Track B RGB soiling cross-check.
+- `--device cpu` or `--device 0`: select inference device.
+
+### 4. Run Release Verification & Tests
+```bash
+python scripts/verify_release.py --weights-dir ../solar_inspect_weights
+pytest -q tests/test_pipeline.py
+```
+
+### 5. Run Georeferencing Simulations
+```bash
+python -m src.sim_flight_test
+python -m src.sim_sensitivity
+```
+
+---
+
+## Next Hardware Gates
+
+See [C13_FIELD_PROTOCOL.md](C13_FIELD_PROTOCOL.md) for the staged transition to Skydroid C13 hardware:
+1. **Lab Calibration:** Heated target intrinsics/distortion (`calib.json`) + LED/shutter-sync video-to-MAVLink timestamp offset.
+2. **Flight A (Adaptation & Calibration):** `18 m` AGL survey with GCPs, `100–200` labeled C13 frames, head-only adaptation, and `val` threshold recalibration.
+3. **Flight B (Held-Out Field Test):** One-time field acceptance evaluation on a disjoint block/day.

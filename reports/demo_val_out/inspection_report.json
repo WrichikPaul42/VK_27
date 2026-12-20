@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-20T00:08:40.501122+00:00",
+  "policy_banner": "Suggested triage for human review (operator policy)",
+  "claim_boundary": "Validated on public thermal data with leak-free splits; Skydroid C13 and cross-site validation are pending.",
+  "gsd_basis": "C13 spec, dataset GSD unknown",
+  "image_path": "data/demo_val.jpg",
+  "image_width_px": 640,
+  "image_height_px": 640,
+  "weights": "../solar_inspect_weights/best.pt",
+  "conf_action": 0.33,
+  "conf_uncertain": 0.05,
+  "threshold_source": "/Users/wrichikpaul/Documents/ML_Project/VK/solarscan-ml/reports/val_thresholds.json",
+  "gsd_and_sahi": {
+    "altitude_m": 18.0,
+    "gsd_m_per_px": 0.023736,
+    "gsd_cm_per_px": 2.374,
+    "gsd_basis": "C13 spec, dataset GSD unknown",
+    "expected_single_cell_px": 6.32,
+    "expected_module_length_px": 95.63,
+    "expected_module_width_px": 47.61,
+    "sahi_min_cell_px_threshold": 8.0,
+    "sahi_threshold_is_heuristic": true,
+    "sahi_threshold_source": "initial_spec_default_to_be_updated_from_task_1e_val_scale_proxy",
+    "use_sahi": true,
+    "inference_mode": "sahi_sliced",
+    "sahi_model_type": "ultralytics",
+    "slice_height": 320,
+    "slice_width": 320,
+    "overlap_height_ratio": 0.25,
+    "overlap_width_ratio": 0.25,
+    "decision_reason": "Heuristic SAHI trigger: expected single-cell size (6.32 px at 18.0 m AGL) < threshold (8.00 px); module footprint ~95.6x47.6 px. (C13 spec, dataset GSD unknown.)"
+  },
+  "rgb_crosscheck": null,
+  "summary_counts": {
+    "total": 18,
+    "actionable": 13,
+    "uncertain": 5
+  },
+  "findings": [
+    {
+      "detection_id": "DET_001",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.8692,
+      "bbox_xyxy": [
+        5.09,
+        358.84,
+        42.21,
+        454.77
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "High",
+      "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_002",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.8365,
+      "bbox_xyxy": [
+        325.63,
+        257.37,
+        365.35,
+        354.04
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "High",
+      "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_003",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.8218,
+      "bbox_xyxy": [
+        161.3,
+        358.78,
+        199.69,
+        457.66
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_004",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.7864,
+      "bbox_xyxy": [
+        365.7,
+        358.33,
+        405.77,
+        454.58
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "High",
+      "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_005",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.767,
+      "bbox_xyxy": [
+        6.55,
+        261.08,
+        43.26,
+        320.0
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_006",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.7308,
+      "bbox_xyxy": [
+        5.33,
+        361.26,
+        41.87,
+        453.47
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_007",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.6715,
+      "bbox_xyxy": [
+        244.94,
+        259.32,
+        284.23,
+        354.79
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "High",
+      "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_008",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.6611,
+      "bbox_xyxy": [
+        326.08,
+        320.0,
+        365.56,
+        354.71
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "High",
+      "suggested_action": "Suggested triage for human review (operator policy): Prioritize ground inspection to rule out widespread soiling or shading; if clean, escalate for electrical testing and technician service evaluation.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_009",
+      "class_name": "SingleDiode",
+      "confidence": 0.6425,
+      "bbox_xyxy": [
+        244.96,
+        259.48,
+        284.21,
+        320.0
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Schedule ground inspection of the module junction box, connectors, and bypass diode behavior.",
+      "pattern_note": "Localized thermal pattern near junction box or single bypass-diode region.",
+      "field_checks": [
+        "Inspect junction box enclosure and DC connectors for heat marks or loose seating.",
+        "Run electrical diagnostics on the affected substring and bypass diode."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_010",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.6263,
+      "bbox_xyxy": [
+        285.29,
+        361.27,
+        324.46,
+        457.85
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_011",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.3919,
+      "bbox_xyxy": [
+        245.08,
+        258.71,
+        284.27,
+        355.92
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_012",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.391,
+      "bbox_xyxy": [
+        285.49,
+        430.46,
+        320.0,
+        455.48
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_013",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.3532,
+      "bbox_xyxy": [
+        325.66,
+        320.0,
+        365.94,
+        354.61
+      ],
+      "confidence_bucket": "actionable_triage",
+      "status_label": "Detected (human review required)",
+      "priority": "Medium",
+      "suggested_action": "Suggested triage for human review (operator policy): Check for local shading, bird droppings, or debris first; if panel surface is clean, schedule ground visual and handheld thermal inspection.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_014",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.2971,
+      "bbox_xyxy": [
+        245.28,
+        320.0,
+        284.02,
+        354.69
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_015",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.2469,
+      "bbox_xyxy": [
+        285.17,
+        430.98,
+        320.0,
+        455.67
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_016",
+      "class_name": "MultiHotSpot",
+      "confidence": 0.2078,
+      "bbox_xyxy": [
+        245.38,
+        320.06,
+        283.44,
+        354.79
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Multiple localized warm anomalies across a module or adjacent cells.",
+      "field_checks": [
+        "Inspect surface for heavy soiling, vegetation shading, or physical damage.",
+        "Perform handheld thermal verification and IV-curve or electrical continuity checks."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_017",
+      "class_name": "SingleHotSpot",
+      "confidence": 0.0696,
+      "bbox_xyxy": [
+        0.07,
+        358.77,
+        4.19,
+        453.34
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Localized warm anomaly consistent with a single cell or localized shading/soiling.",
+      "field_checks": [
+        "Inspect panel surface for soiling, debris, or nearby shading obstructions.",
+        "Verify with handheld thermal camera and check for physical cell cracking or discoloration."
+      ],
+      "rgb_crosscheck_note": null
+    },
+    {
+      "detection_id": "DET_018",
+      "class_name": "SingleDiode",
+      "confidence": 0.0651,
+      "bbox_xyxy": [
+        244.95,
+        289.9,
+        283.66,
+        322.91
+      ],
+      "confidence_bucket": "uncertain",
+      "status_label": "Uncertain, re-survey or review manually",
+      "priority": "Review",
+      "suggested_action": "Suggested triage for human review (operator policy): Low-confidence thermal pattern; review raw frame and schedule a closer re-survey before dispatching maintenance.",
+      "pattern_note": "Localized thermal pattern near junction box or single bypass-diode region.",
+      "field_checks": [
+        "Inspect junction box enclosure and DC connectors for heat marks or loose seating.",
+        "Run electrical diagnostics on the affected substring and bypass diode."
+      ],
+      "rgb_crosscheck_note": null
+    }
+  ],
+  "artifacts": {
+    "annotated_image": "reports/demo_val_out/annotated.jpg",
+    "report_json": "reports/demo_val_out/inspection_report.json",
+    "summary_txt": "reports/demo_val_out/inspection_summary.txt"
+  }
+}
